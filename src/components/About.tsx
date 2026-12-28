@@ -2,37 +2,43 @@ import ScrollReveal from "@/components/ScrollReveal";
 import WavyDivider from "@/components/WavyDivider";
 import { RoboticsMotif } from "@/components/RoboticsMotifs";
 import { SketchCard, SketchBadge } from "@/components/HandDrawnUI";
+import RolesTimeline from "@/components/RolesTimeline";
 
 const skillGroups = [
   {
     label: "Robotics & Embedded",
-    skills: ["ESP32", "Arduino", "Motor Control", "Sensor Integration", "Circuit Design", "PID Control"],
+    skills: ["Autonomous Systems", "Flight Control (PX4 · ArduPilot)", "ROS 2 · Gazebo", "STM32 · ESP32 · Arduino", "Sensor Integration", "PID Control", "Motor Control"],
   },
   {
     label: "AI & Automation",
-    skills: ["Agentic Pipelines", "Context Engineering", "Agents Fine Tuning", "AI Assisted Development", "n8n Workflows"],
+    skills: ["Agents Fine-Tuning", "Multi-Agent Context Engineering", "Automated QA Verifiers", "LLM APIs & MCP", "AI-Assisted Development", "n8n · Telegram Webhooks"],
   },
   {
     label: "Programming",
-    skills: ["C", "C++", "Python", "Embedded Logic"],
+    skills: ["C", "C++", "Embedded C (Arduino)"],
+  },
+  {
+    label: "Web & Cloud",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Redis · Edge Caching", "Arabic RTL i18n"],
   },
   {
     label: "CAD & Fabrication",
-    skills: ["SolidWorks", "Fusion 360", "3D Printing", "Chassis Design"],
+    skills: ["SolidWorks", "KiCad", "EasyEDA", "3D Printing", "Chassis Design"],
   },
   {
     label: "Technical Writing",
-    skills: ["LaTeX", "TikZ", "Markdown", "Pedagogical Templates", "Textbook Authoring"],
+    skills: ["LaTeX", "TikZ", "SymPy Verification", "Markdown", "Pedagogical Templates", "Textbook Authoring"],
   },
   {
     label: "Leadership & Social Skills",
     skills: [
-      "Leadership",
-      "Project Management",
-      "Public Speaking",
+      "Technical Leadership",
+      "Department & Project Management",
       "Event Organization",
+      "Public Speaking",
       "Team Coordination",
-      "Debate & Communication",
+      "Debate & Structured Argumentation",
+      "Peer Instruction & Mentoring",
     ],
   },
 ];
@@ -67,33 +73,37 @@ export default function About() {
                 <span className="text-foreground font-bold underline decoration-wavy decoration-accent underline-offset-4">
                   NHSAST
                 </span>{" "}
-                (National Higher School of Autonomous Systems Technologies) in Sidi Abdellah, Algiers.
+                (National Higher School of Autonomous Systems Technology) in Sidi Abdellah, Algiers.
               </p>
               <p>
-                I teach Analysis 2 through{" "}
-                <span className="text-accent font-bold">Epsilite</span>, a volunteer tutoring program
-                I co-manage. I built the{" "}
-                <span className="text-foreground font-bold">Epsilite platform</span>, which has logged
-                18,000+ document views since July 2026, and engineered the{" "}
-                <span className="text-secondary-accent font-bold">Epsilite Agent</span>, the AI pipeline
-                behind two thirds of its library. I also{" "}
+                I{" "}
                 <span className="marker-highlight text-foreground font-bold">
                   co-authored <em>Analysis II: A Comprehensive Course in Real Analysis</em> with Dr. Ahmed Zeglaoui
                 </span>
-                , a 288 page textbook published by Algeria&apos;s University Publications Office (OPU) in December 2026,
-                authored the solo 219 page Analysis I Companion Book, and competed in robotics.
+                , a 288 page textbook published by Algeria&apos;s University Publications Office (OPU) in December 2026.
+                My solo 219 page Analysis I Companion Book is now in review ahead of a planned OPU publication.
               </p>
               <p>
-                Currently, I&apos;m an active member of{" "}
-                <span className="text-secondary-accent font-bold">Team Delta</span>, NHSAST&apos;s robotics
-                team preparing for the AST Festival across 7 competition entries, from sumo robots to an all-terrain rover.
+                I manage{" "}
+                <span className="text-accent font-bold">Epsilite</span>, where I&apos;m also a peer-instructor for
+                Analysis 2. When I joined in 2025 it was three students meeting once a month. I built the{" "}
+                <span className="text-foreground font-bold">platform</span> (18,000+ document views since July 2026) and
+                the <span className="text-secondary-accent font-bold">Epsilite Agent</span>, the AI pipeline behind two
+                thirds of its library.
               </p>
               <p>
-                I&apos;m also the <span className="text-foreground font-bold">AI Manager at IEEE NHSAST</span> and
-                the <span className="text-accent font-bold">Event Manager at ASTCS</span>.
-                I organized events like Seed 2 and the AST Birthday celebration, and I&apos;m part of planning the next Festival.
-                I also created <span className="text-secondary-accent font-bold">Unfalables</span>, a philosophical debate
-                competition where teams argue opposing positions under timed rounds.
+                In robotics, I&apos;m the{" "}
+                <span className="text-secondary-accent font-bold">Flight Department Manager of DELTA UAV</span> (Team
+                Delta), preparing for the IMechE UAS Challenge 2028, and the test pilot of our first quadcopter. At AST
+                Festival I competed in 6 competitions, from autonomous sumo to rocket league.
+              </p>
+              <p>
+                I&apos;m also co-founder and Head of Marketing at{" "}
+                <span className="text-foreground font-bold">Synexia.Dz</span>, an Industry 4.0 startup, and I created{" "}
+                <span className="text-secondary-accent font-bold">UNAFALLABLES</span>, a philosophical debate
+                competition where teams argue opposing positions under timed rounds. At{" "}
+                <span className="text-accent font-bold">ASTCS</span> I designed the slides for AST Birthday, FAST, and
+                AST Festival, and built the festival&apos;s certificate generator.
               </p>
 
               {/* Taped Quote Note */}
@@ -117,6 +127,8 @@ export default function About() {
           </SketchCard>
         </ScrollReveal>
 
+        <RolesTimeline />
+
         {/* Technical Skills Section */}
         <div id="skills" className="mb-12 sm:mb-16 scroll-mt-24">
           <ScrollReveal>
@@ -128,10 +140,18 @@ export default function About() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {skillGroups.map((group, idx) => {
                 const tilts = ["rotate-1", "-rotate-1", "rotate-0.5", "-rotate-0.5", "rotate-1", "-rotate-1"];
+                const isLast = idx === skillGroups.length - 1 && skillGroups.length % 3 === 1;
                 return (
-                  <ScrollReveal key={group.label} variant="wobble" delay={(idx % 3) * 80}>
+                  <ScrollReveal
+                    key={group.label}
+                    variant="wobble"
+                    delay={(idx % 3) * 80}
+                    className={isLast ? "sm:col-span-2 lg:col-span-3" : ""}
+                  >
                     <div
-                      className={`h-full wobbly-card p-6 bg-paper-bright border-2 border-border shadow-sketch hover:shadow-sketch-lg transition-all duration-150 ${tilts[idx % tilts.length]}`}
+                      className={`h-full wobbly-card p-6 bg-paper-bright border-2 border-border shadow-sketch hover:shadow-sketch-lg transition-all duration-150 ${
+                        isLast ? "rotate-0" : tilts[idx % tilts.length]
+                      }`}
                       style={{
                         borderRadius: "20px 255px 20px 255px / 255px 20px 255px 20px",
                       }}

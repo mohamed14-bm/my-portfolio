@@ -1,85 +1,8 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { Bot, GraduationCap, Globe, ListChecks, Send } from "lucide-react";
-import CountUp from "@/components/CountUp";
-
-const wobbly = { borderRadius: "120px 15px 100px 12px / 12px 100px 12px 120px" };
-const panel = { borderRadius: "14px 6px 16px 5px / 6px 16px 5px 14px" };
-const idx = (i: number) => ({ "--i": i }) as CSSProperties;
-
-/* =========================================================
-   Shared bits
-   ========================================================= */
-
-function StatTile({ value, label, suffix, tilt }: { value: number; label: string; suffix?: string; tilt: number }) {
-  return (
-    <div
-      className={`book-stat border-2 border-border bg-paper-bright text-foreground px-3 py-2.5 shadow-sketch-sm ${tilt % 2 ? "rotate-1" : "-rotate-1"}`}
-      style={wobbly}
-    >
-      <div className="font-heading text-[1.7rem] sm:text-3xl font-bold text-secondary-accent leading-none tabular-nums">
-        <CountUp value={value} suffix={suffix} />
-      </div>
-      <div className="font-body text-sm text-muted leading-tight mt-1">{label}</div>
-    </div>
-  );
-}
-
-function NoteHeading({ children }: { children: ReactNode }) {
-  return <h4 className="font-heading text-lg text-accent font-bold mb-3">{children}</h4>;
-}
-
-/** Horizontal hand-drawn bars that grow when the case notes unfold. */
-function HBars({ rows, max, unit }: { rows: { label: string; value: number; note: string }[]; max: number; unit: string }) {
-  return (
-    <ul className="space-y-2.5">
-      {rows.map((r, i) => (
-        <li key={r.label} className="grid grid-cols-1 sm:grid-cols-[11rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1">
-          <span className="font-body text-lg text-foreground leading-tight">{r.label}</span>
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="relative h-5 flex-1 min-w-[3rem]">
-              <span
-                className="grow-x hatch-bar absolute inset-y-0 left-0 border-2 border-border shadow-sketch-sm"
-                style={{ width: `${Math.max((r.value / max) * 100, 3)}%`, borderRadius: "3px 8px 4px 9px", ...idx(i) }}
-              />
-            </div>
-            <span className="font-mono text-xs text-muted whitespace-nowrap shrink-0">
-              {r.value.toLocaleString("en-US")} {unit} · {r.note}
-            </span>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Single stacked bar (shares that add up to ~100%). */
-function StackedBar({ title, parts }: { title: string; parts: { label: string; pct: number; tone: string }[] }) {
-  return (
-    <div>
-      <p className="font-body text-lg text-foreground mb-1.5">{title}</p>
-      <div className="flex h-6 border-2 border-border shadow-sketch-sm overflow-hidden" style={{ borderRadius: "4px 10px 5px 12px" }}>
-        {parts.map((p, i) => (
-          <span
-            key={p.label}
-            className={`grow-x h-full ${p.tone} ${i ? "border-l-2 border-border" : ""}`}
-            style={{ width: `${p.pct}%`, ...idx(i) }}
-            title={`${p.label}: ${p.pct}%`}
-          />
-        ))}
-      </div>
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-        {parts.map((p) => (
-          <li key={p.label} className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
-            <span className={`inline-block w-3 h-3 border border-border ${p.tone}`} />
-            {p.label} {p.pct}%
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+import { HBars, NoteHeading, Pipeline, StackedBar, StatGrid, panel, type PipelineStep } from "@/components/ShowcaseKit";
 
 /* =========================================================
    Epsilite platform
@@ -118,7 +41,7 @@ function MonthlyViewsChart() {
         const hot = i >= 4;
         return (
           <g key={m}>
-            <rect x={x} y={base - bh} width={30} height={bh} rx={2} className={`grow-bar views-bar ${hot ? "views-bar-hot" : ""}`} style={idx(i)} />
+            <rect x={x} y={base - bh} width={30} height={bh} rx={2} className={`grow-bar views-bar ${hot ? "views-bar-hot" : ""}`} style={{ "--i": i } as CSSProperties} />
             <text x={x + 15} y={base - bh - 6} textAnchor="middle" className="views-value fade-late">
               {v.toLocaleString("en-US")}
             </text>
@@ -154,11 +77,7 @@ export function EpsiliteShowcase() {
       </div>
 
       <div className="min-w-0">
-        <div className="grid grid-cols-2 gap-3 mb-5">
-          {epsiliteStats.map((s, i) => (
-            <StatTile key={s.label} value={s.value} label={s.label} tilt={i} />
-          ))}
-        </div>
+        <StatGrid stats={epsiliteStats} className="grid-cols-2 mb-5" />
         <p className="font-body text-lg leading-snug border-l-4 border-accent pl-3">
           <span className="font-bold">Record day, Dec 1:</span> 1,255 views from 191 students, with 47 of them online at
           the same time at 9 am.
@@ -245,22 +164,13 @@ export function EpsiliteNotes() {
    Epsilite Agent & ICM Agent
    ========================================================= */
 
-const pipeline = [
+const pipeline: PipelineStep[] = [
   { icon: GraduationCap, title: "Course intake", text: "Syncs lectures, TD sheets & past exams from Classroom" },
   { icon: Bot, title: "Epsilite Agent", text: "Drafts summaries, sets, exams, corrections & cheat sheets in LaTeX" },
-  { icon: ListChecks, title: "ICM Agent", text: "Staged runs under 8k tokens with on-disk QA gates" },
-  { icon: Send, title: "Human gate", text: "I approve the exact diff on Telegram" },
+  { icon: ListChecks, title: "ICM Agent", text: "Staged runs under 8k tokens, checked by 25 Python verifiers" },
+  { icon: Send, title: "Human gate", text: "I approve the exact diff on Telegram", highlight: true },
   { icon: Globe, title: "Live on Epsilite", text: "Published, then tracked per document" },
 ];
-
-function FlowArrow() {
-  return (
-    <svg viewBox="0 0 40 20" className="pipe-arrow w-8 h-5 md:w-9 shrink-0 self-center rotate-90 md:rotate-0" aria-hidden="true">
-      <path d="M2 10 C 12 8, 24 12, 34 10" className="pipe-flow" />
-      <path d="M27 4 L 36 10 L 27 16" className="pipe-head" />
-    </svg>
-  );
-}
 
 /** Two concentric arcs: share of live PDFs and share of all views. */
 function ShareDonut() {
@@ -293,38 +203,14 @@ function ShareDonut() {
 const agentStats = [
   { value: 332, label: "unique PDFs produced" },
   { value: 2673, label: "pages" },
-  { value: 259507, label: "lines of LaTeX" },
+  { value: 25, label: "Python verification tools" },
   { value: 9, label: "S3 modules, all covered", suffix: "/9" },
 ];
 
 export function AgentShowcase() {
   return (
     <div className="mb-7 mt-2 space-y-7">
-      {/* Pipeline */}
-      <ol className="flex flex-col md:flex-row items-stretch gap-1 md:gap-0" aria-label="Epsilite Agent pipeline">
-        {pipeline.map((step, i) => {
-          const Icon = step.icon;
-          return (
-            <li key={step.title} className="contents">
-              {i > 0 && <FlowArrow />}
-              <div
-                className={`pipe-step md:flex-1 min-w-0 border-2 border-border bg-paper-bright px-3 py-2.5 shadow-sketch-sm ${
-                  i % 2 ? "md:rotate-1" : "md:-rotate-1"
-                } ${i === 3 ? "bg-post-it text-[#2d2d2d] dark:text-foreground" : ""}`}
-                style={{ ...panel, ...idx(i) }}
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="inline-flex items-center justify-center w-7 h-7 border-2 border-border bg-paper text-accent shrink-0" style={wobbly}>
-                    <Icon size={15} className="stroke-[2.5]" />
-                  </span>
-                  <span className="font-heading text-base font-bold leading-tight">{step.title}</span>
-                </div>
-                <p className="font-body text-[0.95rem] leading-snug opacity-80">{step.text}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      <Pipeline steps={pipeline} label="Epsilite Agent pipeline" />
 
       {/* Share + stats */}
       <div className="grid grid-cols-1 sm:grid-cols-[170px_minmax(0,1fr)] gap-6 sm:gap-8 items-center">
@@ -339,11 +225,7 @@ export function AgentShowcase() {
             </li>
           </ul>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          {agentStats.map((s, i) => (
-            <StatTile key={s.label} value={s.value} label={s.label} suffix={s.suffix} tilt={i} />
-          ))}
-        </div>
+        <StatGrid stats={agentStats} />
       </div>
     </div>
   );
@@ -398,6 +280,25 @@ export function AgentNotes() {
           In Chemistry 3 the pipeline fills gaps only: another admin&apos;s live resources stay untouched, and the extra
           documents are kept local.
         </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <NoteHeading>Quality Checks</NoteHeading>
+          <ul className="space-y-1.5 font-body text-lg text-foreground">
+            <li><span className="font-bold text-secondary-accent">8.71 / 10</span> mean QA score over 32 scored documents (17 at 9.0 or above)</li>
+            <li><span className="font-bold text-secondary-accent">315 / 315</span> context packs under the 8k-token budget</li>
+            <li><span className="font-bold text-secondary-accent">0</span> broken links across 311 library files</li>
+            <li>Verifiers include SymPy math checks, visual QA, LaTeX and exam verifiers, and an anti-slop audit</li>
+          </ul>
+        </div>
+        <div>
+          <NoteHeading>Beyond Engineering: Medicine by Epsilite</NoteHeading>
+          <p className="font-body text-lg text-foreground leading-snug">
+            The same pipeline produced French summaries and QCMs for first-year students in Annaba:{" "}
+            <span className="font-bold">8 Medicine and 5 Dental modules</span>, 217 PDFs, and 181 custom scientific figures.
+          </p>
+        </div>
       </div>
     </>
   );

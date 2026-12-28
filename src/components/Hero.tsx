@@ -54,7 +54,7 @@ export default function Hero() {
               Autonomous Systems &amp; Robotics
             </SketchBadge>
             <SketchBadge variant="default">
-              Team Delta Robotics
+              DELTA UAV &middot; Flight Dept
             </SketchBadge>
           </div>
 

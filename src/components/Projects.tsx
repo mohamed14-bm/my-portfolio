@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ComponentType } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import WavyDivider from "@/components/WavyDivider";
@@ -8,6 +8,16 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { RoboticsMotif } from "@/components/RoboticsMotifs";
 import { BookShowcase, BookNotes, UDL_URL } from "@/components/BookShowcase";
 import { EpsiliteShowcase, EpsiliteNotes, AgentShowcase, AgentNotes } from "@/components/EpsiliteShowcase";
+import {
+  AnalysisOneShowcase,
+  DeltaNotes,
+  DeltaShowcase,
+  NhsastInfoShowcase,
+  PolymazeShowcase,
+  SynexiaShowcase,
+  TripsShowcase,
+} from "@/components/MoreShowcases";
+import SmallBuilds from "@/components/SmallBuilds";
 
 interface Project {
   id: string;
@@ -22,77 +32,20 @@ interface Project {
   links: { label: string; href: string }[];
 }
 
+/** Optional visual block under the hook, and extra sections inside the case notes. */
+const showcases: Record<string, { Top?: ComponentType; Notes?: ComponentType }> = {
+  "analysis-2-book": { Top: BookShowcase, Notes: BookNotes },
+  epsilite: { Top: EpsiliteShowcase, Notes: EpsiliteNotes },
+  "epsilite-agent": { Top: AgentShowcase, Notes: AgentNotes },
+  "delta-uav": { Top: DeltaShowcase, Notes: DeltaNotes },
+  "nhsast-info": { Top: NhsastInfoShowcase },
+  synexia: { Top: SynexiaShowcase },
+  "expand-trips": { Top: TripsShowcase },
+  polymaze: { Top: PolymazeShowcase },
+  "analysis-1-book": { Top: AnalysisOneShowcase },
+};
+
 const projects: Project[] = [
-  {
-    id: "nhsast-info",
-    category: "Web Platform · Arabic i18n",
-    title: "NHSAST-Info",
-    hook: "1,500+ visitors during specialty-choosing period. Multiple incoming students cited this site as the primary reason they chose the school.",
-    problem:
-      "When I got my bac in 2025 and started looking into NHSAST, I ran into misleading information everywhere. There was no centralized, honest resource about the school, its programs, specializations, or what student life actually looks like.",
-    what: [
-      "Built a guided tour that walks prospective students through the school from scratch",
-      "Added specialization pages with introductions written by students in each field, covering career paths, market outlook, and honest advice",
-      "Included facility details (study room hours, library), official preparatory syllabus, club info with event photos and social links",
-      "Created an Epsilite section, a FAQ page, and a Students' Opinion page with both positives and negatives",
-      "Built an Ask Us page linking to a Telegram group with tagged NHSAST students ready to answer questions",
-      "Added full Arabic support with seamless RTL rendering so parents can read about what their kids will study",
-    ],
-    role: "Solo. I wrote all the content, designed the interface, and built the site.",
-    impact:
-      "1,500+ visitors during the specialty-choosing period. Multiple students confirmed the information and clarity was their main reason for picking the school.",
-    tech: ["Next.js", "Tailwind CSS", "i18n (EN/AR + RTL)", "Vercel"],
-    links: [
-      { label: "Live Site", href: "https://nhsast-info.vercel.app" },
-      { label: "GitHub", href: "https://github.com/mohamed14-bm" },
-    ],
-  },
-  {
-    id: "epsilite",
-    category: "Academic Platform · Peer Tutoring",
-    title: "Epsilite",
-    hook: "The main study platform for NHSAST prep students: 18,273 document views since July 2026, 2,903 unique visitors in the last 30 days, and a record day of 1,255 views from 191 students.",
-    problem:
-      "NHSAST runs a 2-year general prep cycle followed by 3 years of specialization. The first two years pack in a lot of modules, and students struggle. There was no organized peer-to-peer academic support, and no single place to find good revision material.",
-    what: [
-      "Co-founded a volunteer tutoring program where students who master a topic create exercise sets, re-explain hard parts, and produce summaries, cheat sheets, and exams at defined difficulty levels",
-      "Taught Analysis 2 (calculus) alongside two other teachers, and managed the first-year side of the program",
-      "Built the Epsilite web platform: 335 downloadable files across 31 modules and 4 semesters, with paired correction PDFs, in-page quick view, and downloads",
-      "Built the admin side for 18 teacher-admins: publishing, an activity log, student resource reports, and a list of low-traffic documents that need attention",
-      "Built the analytics from scratch: every document view is logged and split by action (open, correction, download, quick view), plus a live presence tracker and a semester average calculator",
-      "Built markdown-to-LaTeX templates so other teachers could style their materials without learning LaTeX, enabling them to produce resources across several modules",
-      "Became the largest content contributor: 215 of the 327 live PDFs, produced with the Epsilite Agent (next project)",
-    ],
-    role: "Co-founded and managed the program, taught calculus, and built the entire platform, analytics, and LaTeX template system. Largest content contributor.",
-    impact:
-      "18,273 document views between July 1 and December 28, 2026, with a 6.1× jump in November once full Semester 3 coverage went live. 14,895 pageviews from 2,903 unique visitors in the last 30 days, and up to 47 students online at once. Study sessions reach 35+ attendees, and expansion to other higher schools in Sidi Abdellah is planned.",
-    tech: ["Next.js", "Supabase", "Tailwind CSS", "LaTeX", "Vercel Analytics"],
-    links: [
-      { label: "Live Site", href: "https://epsilite.vercel.app" },
-      { label: "GitHub", href: "https://github.com/mohamed14-bm" },
-    ],
-  },
-  {
-    id: "epsilite-agent",
-    category: "AI Agents · Content Automation",
-    title: "Epsilite Agent & ICM Agent",
-    hook: "The AI content pipeline behind Epsilite. 215 of the platform's 327 live PDFs (65.7%) came out of it, and they account for 68.3% of all document views.",
-    problem:
-      "A volunteer team cannot cover a full semester by hand. Semester 3 alone has 9 modules, and each one needs summaries, exercise sets, corrections, cheat sheets, and mock exams. Quality could not slip either, because students revise for real exams from these documents.",
-    what: [
-      "Engineered the Epsilite Agent, a closed-loop pipeline that pulls course material from Google Classroom, drafts summaries, exercise sets, exams, corrections, and cheat sheets in LaTeX, compiles them, and publishes them to the platform",
-      "Built a second engine, the Epsilite ICM Agent, on a staged, folder-based architecture: each stage stays under 8k tokens and has to pass on-disk check gates before the next one runs",
-      "Benchmarked the two engines head to head over 63 verified runs (41 production, 22 benchmark and refinement), then routed each document type to the engine that scores best, or chained them",
-      "Kept a human in the loop: every publish, edit, or deletion reaches me as an exact diff on Telegram and only goes live after I approve it",
-      "Built in respect for other contributors: teacher-authored sets are restyled only, never rewritten, and other admins' live resources are left untouched",
-      "Covered all 9 Semester 3 modules: 270 PDFs, 2,114 pages, and 211,946 lines of LaTeX, with a 54-PDF mock final exam suite staged for release",
-    ],
-    role: "Solo. Designed the architecture, prompts, templates, QA gates, and publishing pipeline, and I review every document before it is released.",
-    impact:
-      "332 unique PDFs, 2,673 pages, and 259,507 lines of LaTeX produced (deduplicated). Its November rollout drove the 6.1× jump in monthly views, and 10 of the 15 most-viewed resources on Epsilite are mine.",
-    tech: ["AI Agents", "Context Engineering", "LaTeX", "Python", "Supabase", "Telegram Bot API"],
-    links: [{ label: "See the output", href: "https://epsilite.vercel.app" }],
-  },
   {
     id: "analysis-2-book",
     category: "Published Textbook · OPU 2026",
@@ -106,7 +59,7 @@ const projects: Project[] = [
       "Wrote 95 graded exercises across three difficulty levels, each matched one to one with a worked solution, plus a Quick Answers block at the end of every chapter",
       "Built every chapter on formal definitions, theorems, and rigorous proofs, paired with worked examples, caution boxes, and counterexamples that target the most common analytical mistakes",
       "Typeset the whole book in LaTeX with eight custom vector figures (tangent planes, saddle points, damped oscillators, the Gamma function) and the Riemann sums / Taylor polynomial cover centerpiece",
-      "Took the manuscript through 23+ revision rounds of mathematical, pedagogical, and visual review to a zero-warning build before the OPU press proof. AI helped with LaTeX templating and formatting, never with the math",
+      "Took the manuscript through 23+ revision rounds to a zero-warning build, and checked all 346 final answers line by line before the OPU press proof. AI helped with LaTeX templating and formatting, never with the math",
     ],
     role: "Co-author with Dr. Ahmed Zeglaoui. Wrote and structured the content, designed the exercises and solutions, and led the full LaTeX production, figures, and revision process through to the OPU press proof.",
     impact:
@@ -115,82 +68,170 @@ const projects: Project[] = [
     links: [{ label: "OPU Digital Library", href: UDL_URL }],
   },
   {
-    id: "analysis-1-book",
-    category: "Textbook · Sole Author",
-    title: "Analysis I Companion Book",
-    hook: "219 page real analysis textbook authored solo for NHSAST prep students. Blends rigorous theory, autonomous systems engineering models, and three tier problem sets.",
+    id: "epsilite",
+    category: "Academic Platform · Peer Learning",
+    title: "Epsilite",
+    hook: "The main study platform for NHSAST prep students: 18,273 document views since July 2026, 2,903 unique visitors in the last 30 days, and a record day of 1,255 views from 191 students.",
     problem:
-      "First semester Analysis is one of the steepest hurdles for new engineering students. Available course materials often treat analysis as detached abstract formalism without showing how it directly governs autonomous systems, signal quantization, and feedback dynamics.",
+      "NHSAST runs a 2-year general prep cycle followed by 3 years of specialization. The first two years pack in a lot of modules, and students struggle. There was no organized peer-to-peer academic support, and no single place to find good revision material.",
     what: [
-      "Wrote a 219 page companion textbook spanning the real number system, sequence convergence, functional continuity, differentiability, and asymptotic analysis",
-      "Embedded real autonomous systems applications into the mathematical theory, including ADC quantization, discrete proportional control errors, scalar Kalman filter variance updates, and attitude angle estimation",
-      "Curated three tier progressive problem sets combining foundational checks with advanced problems drawn from French CPGE Math Sup/Spe, Algerian national competitions, and MIT OpenCourseWare",
-      "Designed pedagogical tools including a Proof Strategy Menu, Cross Chapter Logical Traps with counterexamples, full mock midterms and final exams, and comprehensive step by step corrections",
-      "Engineered the full LaTeX and TikZ production with custom architectural layouts, vector cover art, and rigorous mathematical typesetting",
+      "Joined in 2025 when Epsilite was three students holding a study session once a month, and turned it into the main study source for NHSAST prep students",
+      "Recruited and organized volunteer educators (21 on the team page) who master a topic and produce exercise sets, summaries, cheat sheets, and exams at defined difficulty levels",
+      "Peer-instructor for Analysis 2 alongside two other volunteers",
+      "Built the Epsilite web platform: 335 downloadable files across 31 modules and 4 semesters, with paired correction PDFs, in-page quick view, and downloads",
+      "Built the admin side for 18 educator accounts: publishing, an activity log, student resource reports, and a list of low-traffic documents that need attention",
+      "Built the analytics from scratch: every document view is logged and split by action (open, correction, download, quick view), plus a live presence tracker and a semester average calculator",
+      "Built markdown-to-LaTeX templates so other volunteers could style their materials without learning LaTeX",
+      "Became the largest content contributor: 215 of the 327 live PDFs, produced with the Epsilite Agent (next project)",
     ],
-    role: "Sole author and typesetter. Researched, drafted, curated problems, and produced the entire 219 page book in LaTeX.",
+    role: "Epsilite Manager since November 2026, and peer-instructor. I built the entire platform, analytics, and LaTeX template system, and I'm the largest content contributor.",
     impact:
-      "Primary reference and exam preparation companion for first year NHSAST students, bridging pure mathematical rigor with autonomous engineering intuition.",
-    tech: ["LaTeX", "TikZ", "Pedagogical Design", "Mathematical Auditing", "CPGE & MIT OCW Curricula"],
+      "18,273 document views between July 1 and December 28, 2026, with a 6.1× jump in November once full Semester 3 coverage went live. 14,895 pageviews from 2,903 unique visitors in the last 30 days, and up to 47 students online at once. Study sessions reach 35+ attendees, and expansion to other higher schools in Sidi Abdellah is planned.",
+    tech: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "LaTeX", "Vercel Analytics"],
+    links: [{ label: "Live Site", href: "https://epsilite.vercel.app" }],
+  },
+  {
+    id: "epsilite-agent",
+    category: "AI Agents · Content Automation",
+    title: "Epsilite Agent & ICM Agent",
+    hook: "The AI content pipeline behind Epsilite. 215 of the platform's 327 live PDFs (65.7%) came out of it, and they account for 68.3% of all document views.",
+    problem:
+      "A volunteer team cannot cover a full semester by hand. Semester 3 alone has 9 modules, and each one needs summaries, exercise sets, corrections, cheat sheets, and mock exams. Quality could not slip either, because students revise for real exams from these documents.",
+    what: [
+      "Engineered the Epsilite Agent, a closed-loop pipeline that pulls course material from Google Classroom, drafts summaries, exercise sets, exams, corrections, and cheat sheets in LaTeX, compiles them, and publishes them to the platform",
+      "Built a second engine, the Epsilite ICM Agent, on a staged, folder-based architecture: each stage stays under 8k tokens and has to pass on-disk check gates before the next one runs",
+      "Wrote 25 Python verification tools (SymPy math checks, visual QA, LaTeX and exam verifiers, an anti-slop audit); scored documents average 8.71 out of 10",
+      "Benchmarked the two engines head to head over 63 verified runs (41 production, 22 benchmark and refinement), then routed each document type to the engine that scores best, or chained them",
+      "Kept a human in the loop: every publish, edit, or deletion reaches me as an exact diff on Telegram and only goes live after I approve it",
+      "Built in respect for other contributors: teacher-authored sets are restyled only, never rewritten, and other admins' live resources are left untouched",
+      "Covered all 9 Semester 3 modules (270 PDFs, 2,114 pages, with a 54-PDF mock final exam suite staged for release), then reused the pipeline for 13 Medicine and Dental modules in French",
+    ],
+    role: "Solo. Designed the architecture, prompts, templates, QA gates, and publishing pipeline, and I review every document before it is released.",
+    impact:
+      "332 unique PDFs and 2,673 pages produced (deduplicated). Its November rollout drove the 6.1× jump in monthly views, and 10 of the 15 most-viewed resources on Epsilite are mine.",
+    tech: ["AI Agents", "Context Engineering", "Python", "SymPy", "LaTeX", "Supabase", "Telegram Bot API"],
+    links: [{ label: "See the output", href: "https://epsilite.vercel.app" }],
+  },
+  {
+    id: "delta-uav",
+    category: "UAV Team · Flight Department",
+    title: "DELTA UAV (Team Delta)",
+    hook: "I lead the Flight Department of DELTA, NHSAST's UAV team preparing for the IMechE UAS Challenge 2028, and I'm the test pilot of our first quadcopter.",
+    problem:
+      "The IMechE UAS Challenge asks student teams to design, build, and fly an unmanned aircraft of up to 10 kg, and to defend it in technical and business reviews. DELTA started from zero: no flight software, no simulation setup, and no shared way of working. The first step is V0, a manual quadcopter that has to fly stably.",
+    what: [
+      "One of the five founding department managers (Mechanics, Electronics, Autonomy, Marketing, Flight). Flight owns flight control software, stabilisation and hold modes, air-to-ground communication software, and test piloting",
+      "Wrote an 18-page LaTeX report benchmarking PX4 against ArduPilot to choose the firmware for our STM32H743 flight controller",
+      "Planned ESP32-S3 DroneBridge telemetry and built an Ubuntu 24.04 + ROS 2 Jazzy + Gazebo setup kit and onboarding lab for future members",
+      "Wrote the department charter, recruitment plan, and 1:1 and pre-mortem routines, plus a 10-slide interactive department deck",
+      "Running the department solo through V0, before recruiting members for the next vehicles",
+      "Earlier with Team Delta: competed in 6 AST Festival competitions and built the team's 7-page showcase site for visitors and sponsors",
+    ],
+    role: "Flight Department Manager and V0 test pilot. The team leader role is held by the Electronics Department Manager.",
+    impact:
+      "V0 is in progress toward stable flight with hands-off position and altitude hold. The firmware decision, simulation setup, and onboarding material are ready for the members who join next.",
+    tech: ["STM32H743", "PX4 · ArduPilot", "ROS 2 · Gazebo", "ESP32-S3", "SolidWorks", "LaTeX"],
+    links: [{ label: "Team Site", href: "https://delta-team-robotics.vercel.app/" }],
+  },
+  {
+    id: "nhsast-info",
+    category: "Web Platform · Arabic i18n",
+    title: "NHSAST-Info",
+    hook: "1,500+ visitors during the specialty-choosing period. Multiple incoming students cited this site as the main reason they chose the school.",
+    problem:
+      "When I got my bac in 2025 and started looking into NHSAST, I ran into misleading information everywhere. There was no centralized, honest resource about the school, its programs, specializations, or what student life actually looks like.",
+    what: [
+      "Built a guided tour that walks prospective students through the school from scratch",
+      "Added specialization pages with introductions written by students in each field, covering career paths, market outlook, and honest advice",
+      "Included facility details (study room hours, library), official preparatory syllabus, club info with event photos and social links",
+      "Created an Epsilite section, a FAQ page, and a Students' Opinion page with both positives and negatives",
+      "Built an Ask Us page linking to a Telegram group with tagged NHSAST students ready to answer questions",
+      "Added full Arabic support with seamless RTL rendering so parents can read about what their kids will study",
+      "Built a custom CMS (11 protected pages, 7 Supabase tables) so the content can be updated without touching code",
+    ],
+    role: "Solo. I wrote all the content, designed the interface, and built the site (166 commits).",
+    impact:
+      "1,500+ visitors during the specialty-choosing period. Multiple students confirmed the information and clarity was their main reason for picking the school.",
+    tech: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "i18n (EN/AR + RTL)", "Vercel"],
+    links: [{ label: "Live Site", href: "https://nhsast-info.vercel.app" }],
+  },
+  {
+    id: "synexia",
+    category: "Startup · Co-Founder",
+    title: "Synexia.Dz",
+    hook: "Co-founder and Head of Marketing at an Algerian Industry 4.0 startup that digitises invoices with AI running on the client's own machines. First client: the Scientific and Technological Hub of Sidi Abdellah.",
+    problem:
+      "Synexia builds software that reads Algerian invoices with on-premise AI, so documents never leave the client's building. As a new startup it needed a brand, a clear pitch for businesses, and a way to collect its first clients.",
+    what: [
+      "Co-founded the company and lead the Marketing Department, one of its five departments",
+      "Built the 9-page showcase website in Next.js, in English, French, and Arabic (RTL)",
+      "Set up English and French waitlist forms to collect interest from potential clients",
+      "Present the product to clients: the Flutter Synexia Manager app, the FastAPI Tenant Server, and local OCR models",
+    ],
+    role: "Co-Founder & Head of Marketing Department. I also built the website; the product itself is built by the engineering team.",
+    impact: "Launched in November 2026 with one confirmed client, the Scientific and Technological Hub of Sidi Abdellah.",
+    tech: ["Next.js", "i18n (EN/FR/AR + RTL)", "Tailwind CSS", "Framer Motion", "Marketing"],
     links: [],
   },
   {
-    id: "polymaze",
-    category: "Robotics Competition · CAD",
-    title: "POLYMAZE Robot",
-    hook: "ESP32 burned out 2 hours before deadline. Rebuilt on a breadboard and still qualified.",
+    id: "expand-trips",
+    category: "Telemetry · Live Tracking",
+    title: "Expand Trips Tracker",
+    hook: "Real-time school bus tracking for parents. The teacher shares a Telegram live location, parents watch the bus on a map, and it costs $0 a month.",
     problem:
-      "POLYMAZE is a maze-solver competition organized by the VIC club. I needed to design, build, and program a robot that autonomously navigates a maze.",
+      "During school trips, parents repeatedly call the accompanying teacher to ask where the bus is. This creates constant interruption, and there's no self-serve way for parents to check the bus location.",
+    what: [
+      "Wrote the PRD, then built the system: the teacher shares their Telegram Live Location, a webhook ingests the GPS coordinates, and parents open a private link to see the bus moving on a map",
+      "Admin dashboard generates a unique teacher passkey and parent link per trip",
+      "Parent page shows a Leaflet map with live/offline status, a 'Recenter on Bus' button, and a 'See in Google Maps' deep link for traffic and ETA",
+      "A 5-second edge cache keeps a whole trip under 2,500 database commands, well inside the free tier",
+      "Built-in battery protection: polling pauses when the phone is locked, and hard-stops when the trip completes",
+    ],
+    role: "Solo. I wrote the PRD, designed the system, and built the webhook, admin dashboard, and parent tracking page.",
+    impact:
+      "Live and public. Runs at zero cost with privacy by default: trip links are unguessable and location data is erased after 2 hours.",
+    tech: ["Next.js", "TypeScript", "Telegram Bot API", "Upstash Redis", "Leaflet.js"],
+    links: [{ label: "Live Site", href: "https://expand-trips-tracker.vercel.app" }],
+  },
+  {
+    id: "polymaze",
+    category: "Robotics Competition · Solo Build",
+    title: "POLYMAZE Maze-Solver Robot",
+    hook: "ESP32 burned out 2 hours before the deadline. Rebuilt on a breadboard, still qualified, and reached Phase 2.",
+    problem:
+      "POLYMAZE (6th edition) is a maze-solver competition organized by the Vision & Innovation Club (VIC) and the El-Maarifa Scientific Association. I entered solo as team EL7INKA to design, build, and program a robot that navigates a maze on its own.",
     what: [
       "Designed a 3D-printed chassis in SolidWorks with battery slide-in mounts and a PCB seat that frees up room for sensors",
-      "Wired up the circuit with QTR line sensors and an ESP32-WROOM controlling an H-bridge motor driver",
-      "Wrote the maze-solving algorithm in C++",
+      "Wired line sensors and an ESP32 controlling an H-bridge motor driver",
+      "Wrote the maze-solving logic in C++ (left-hand rule with path optimisation) with PID line tracking",
       "During testing, the ESP32 burned out because I had used solder directly as the conductor instead of actual wires",
       "The only replacement I could find was an ESP32-S3 from a friend's robot, but it didn't fit my custom mount",
       "Rebuilt the entire setup on a breadboard with an L298N motor driver in the final minutes, filmed the qualification video, and submitted",
     ],
     role: "Solo. Designed the chassis, wired the circuit, wrote the code, and did the panicked breadboard rebuild.",
     impact:
-      "Qualified with the breadboard robot. Made it to Phase 2. A QTR sensor broke mid-competition, and I finished 3rd in my group. Not the ending I wanted, but I learned never to use solder as a wire again.",
-    tech: ["ESP32", "L298N Driver", "QTR Sensors", "C++", "SolidWorks", "3D Printing"],
+      "Qualified with the breadboard robot and made it to Phase 2. A sensor broke mid-competition and I finished 3rd in my group (the top 2 advanced). Certificate of Participation, 17 August 2026. I also learned never to use solder as a wire again.",
+    tech: ["ESP32", "PID Control", "Sensor Integration", "C++", "SolidWorks", "3D Printing"],
     links: [],
   },
   {
-    id: "delta-team",
-    category: "Competitive Robotics Team",
-    title: "Team Delta: AST Festival",
-    hook: "7 robot entries for the AST Festival: dog robot, sumo, rocket league, all-terrain, and more.",
+    id: "analysis-1-book",
+    category: "Textbook · Sole Author · In Review",
+    title: "Analysis I Companion Book",
+    hook: "A 219 page real analysis companion book I wrote and typeset alone, now in review ahead of a planned OPU publication. It ties rigorous theory to autonomous-systems engineering.",
     problem:
-      "NHSAST's Scientific Club AST is competing at the AST Festival. The team needed to build multiple robots across different competition categories and present a credible, organized front to festival visitors and potential sponsors.",
+      "First semester Analysis is one of the steepest hurdles for new engineering students. Available course materials often treat analysis as detached abstract formalism without showing how it directly governs autonomous systems, signal quantization, and feedback dynamics.",
     what: [
-      "Part of Team Delta at NHSAST, building robots for 7 competition entries: Dog Robot, Sumo Robot, Rocket League, All-Terrain (6-wheel rocker-bogie), Maze Solver, Line Follower, and an Innovation Project",
-      "Working on CAD designs, mechanical fabrication, and embedded control across multiple entries",
-      "Built the Team Delta showcase website to document the team's work (CAD renders, build photos, and real specs) for festival visitors and sponsors",
+      "Wrote a 219 page companion textbook spanning the real number system, sequence convergence, functional continuity, differentiability, and asymptotic analysis",
+      "Embedded real autonomous systems applications into the mathematical theory, including ADC quantization, discrete proportional control errors, scalar Kalman filter variance updates, and attitude angle estimation",
+      "Curated three tier progressive problem sets adapted from French CPGE Math Sup/Spé, Algerian national competitions, Exo7, BibMath, and MIT OpenCourseWare",
+      "Designed pedagogical tools including a Proof Strategy Menu, Cross Chapter Logical Traps with counterexamples, full mock midterms and final exams, and step by step corrections",
+      "Grew the manuscript from 167 to 219 pages over five drafts, with full LaTeX and TikZ production and vector cover art",
     ],
-    role: "Team member. Building robots and developing the team website.",
+    role: "Sole author and typesetter. Researched, drafted, curated problems, and produced the entire 219 page book in LaTeX.",
     impact:
-      "Actively competing. Preparing for the AST Festival with 7 entries across different robotics categories.",
-    tech: ["ESP32", "SolidWorks", "PCB Design", "Embedded C", "Next.js", "Tailwind CSS"],
-    links: [],
-  },
-  {
-    id: "expand-trips",
-    category: "Telemetry & Live Tracking",
-    title: "Expand Trips Tracker",
-    hook: "Real-time school bus tracking for parents. Teacher broadcasts location via Telegram, parents watch on a map.",
-    problem:
-      "During school trips, parents repeatedly call the accompanying teacher to ask where the bus is. This creates constant interruption, and there's no self-serve way for parents to check the bus location.",
-    what: [
-      "Built a live bus tracking system: the teacher shares their Telegram Live Location, a webhook ingests the GPS coordinates, and parents open a private link to see the bus moving on a map",
-      "Admin dashboard generates a unique teacher passkey and parent link per trip",
-      "Parent page shows a Leaflet map with live/offline status, a 'Recenter on Bus' button, and a 'See in Google Maps' deep link for traffic and ETA",
-      "Built-in battery protection: polling pauses when the phone is locked, and hard-stops when the trip completes",
-      "Total cost: $0/month, running entirely on Vercel free tier, Vercel KV, and Telegram Bot API",
-    ],
-    role: "Solo developer. Designed the system, built the webhook, admin dashboard, and parent tracking page.",
-    impact:
-      "Designed for real deployment during school trips. Runs at zero cost with privacy by default, and location data auto-deletes after 2 hours.",
-    tech: ["Next.js", "Telegram Bot API", "Vercel KV", "Leaflet.js", "TypeScript"],
+      "Manuscript complete. I'm waiting for instructor review notes before submitting it to OPU for publication.",
+    tech: ["LaTeX", "TikZ", "Pedagogical Design", "Mathematical Auditing", "CPGE & MIT OCW Curricula"],
     links: [],
   },
 ];
@@ -235,9 +276,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   const isPostIt = project.id === "epsilite";
   const hasTape = project.id === "analysis-2-book";
-  const isBook = project.id === "analysis-2-book";
-  const isEpsilite = project.id === "epsilite";
-  const isAgent = project.id === "epsilite-agent";
+  const { Top, Notes } = showcases[project.id] ?? {};
   const number = String(index + 1).padStart(2, "0");
   // Tilts stay subtle on phones; an unfolded (very tall) card straightens so its corners don't swing off-screen.
   const tilts = ["rotate-0.5", "-rotate-0.5", "rotate-0", "-rotate-0.5 sm:-rotate-1", "rotate-0.5 sm:rotate-1", "-rotate-0.5", "rotate-0.5"];
@@ -296,9 +335,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.hook}
         </p>
 
-        {isBook && <BookShowcase />}
-        {isEpsilite && <EpsiliteShowcase />}
-        {isAgent && <AgentShowcase />}
+        {Top && <Top />}
 
         {/* Tech tags */}
         <div className="flex flex-wrap gap-2 mb-5">
@@ -367,9 +404,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               </ul>
             </div>
 
-            {isBook && <BookNotes />}
-            {isEpsilite && <EpsiliteNotes />}
-            {isAgent && <AgentNotes />}
+            {Notes && <Notes />}
 
             <div>
               <h4 className="font-heading text-lg text-accent font-bold mb-1">
@@ -411,7 +446,7 @@ export default function Projects() {
               Projects &amp; Builds
             </h2>
             <p className="font-body text-xl sm:text-2xl text-muted mt-2 max-w-xl">
-              Authentic projects spanning autonomous robotics, web platforms, and academic publications.
+              A published textbook, a UAV team, platforms students use daily, and the robots and tools in between.
             </p>
           </div>
         </ScrollReveal>
@@ -424,6 +459,8 @@ export default function Projects() {
             </ScrollReveal>
           ))}
         </div>
+
+        <SmallBuilds />
       </div>
     </section>
   );

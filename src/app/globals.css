@@ -1237,3 +1237,168 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .book-toc .book-toc-leader { display: none; }
   .book-toc li > :last-child { margin-left: auto; }
 }
+
+/* =========================================================
+   Roles timeline & extra project showcases
+   ========================================================= */
+
+.roles-rail::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 0;
+  border-left: 2px dashed color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+/* DELTA UAV org chart connectors */
+.org-lines { overflow: visible; }
+.org-lines path {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+/* Analysis I sketched cover */
+.a1-cover { overflow: visible; }
+.a1-cover-body {
+  fill: var(--paper-bright);
+  stroke: var(--border);
+  stroke-width: 2.5;
+  filter: drop-shadow(5px 5px 0 var(--shadow-color));
+}
+.a1-cover-spine {
+  stroke: var(--accent-secondary);
+  stroke-width: 7;
+  stroke-linecap: square;
+  opacity: 0.85;
+}
+.a1-cover-author {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: var(--muted);
+}
+.a1-cover-title {
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 700;
+  fill: var(--foreground);
+}
+.a1-cover-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: var(--accent-secondary);
+}
+.a1-band {
+  fill: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+  stroke: color-mix(in srgb, var(--accent-secondary) 45%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.a1-limit {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  opacity: 0.65;
+}
+.a1-dot {
+  fill: var(--accent);
+  stroke: var(--border);
+  stroke-width: 0.9;
+}
+.a1-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--accent-secondary);
+}
+.a1-cover-meta {
+  font-family: var(--font-body);
+  font-size: 11px;
+  fill: var(--muted);
+}
+.a1-stamp rect {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 2;
+}
+.a1-stamp text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--accent);
+}
+
+/* Analysis I draft growth chart */
+.draft-chart { overflow: visible; }
+.draft-axis {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.draft-line {
+  fill: none;
+  stroke: var(--accent-secondary);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.draft-dot {
+  fill: var(--accent);
+  stroke: var(--border);
+  stroke-width: 1.6;
+}
+.draft-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--foreground);
+}
+.draft-label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+
+/* POLYMAZE certificate seal */
+.cert-seal {
+  fill: var(--accent);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.cert-seal-inner {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2;
+  opacity: 0.9;
+}
+.cert-ribbon {
+  fill: var(--accent-secondary);
+  stroke: var(--border);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal[data-reveal="pending"] .flight-layer { opacity: 0; }
+  .scroll-reveal[data-reveal="visible"] .flight-layer {
+    animation: step-arrive 500ms var(--ease-paper) calc(var(--reveal-delay) + 180ms + var(--i, 0) * 110ms) both;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Keep stepped flight layers flush on narrow phone screens */
+  .flight-layer { margin-inline-start: 0 !important; }
+}

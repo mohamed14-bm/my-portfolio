@@ -6,22 +6,28 @@ const SITE_URL = "https://mohamed-bennamane.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Mohamed Bennamane — Robotics & AI Engineer | NHSAST Algeria",
+  title: "Mohamed Bennamane | Robotics & AI Engineering Student, NHSAST Algeria",
   description:
-    "Portfolio of Mohamed Bennamane — robotics & autonomous systems engineering student at NHSAST, Algeria. Team Delta robotics, Epsilite tutoring, co-author of Analysis II (OPU, 2026), IEEE AI Manager.",
+    "Portfolio of Mohamed Bennamane, autonomous systems and robotics engineering student at NHSAST, Algeria. Co-author of Analysis II (OPU, 2026), Epsilite Manager, DELTA UAV Flight Department Manager, Synexia.Dz Co-Founder.",
   keywords: [
     "Mohamed Bennamane",
     "NHSAST",
-    "robotics engineer",
+    "robotics",
     "autonomous systems",
+    "DELTA UAV",
     "Team Delta",
+    "IMechE UAS Challenge",
     "Epsilite",
+    "Epsilite Agent",
     "Analysis II",
     "real analysis textbook",
     "OPU",
+    "Synexia",
     "Algeria",
+    "STM32",
     "ESP32",
-    "embedded systems",
+    "KiCad",
+    "LaTeX",
     "portfolio",
   ],
   authors: [{ name: "Mohamed Bennamane", url: SITE_URL }],
@@ -42,9 +48,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Mohamed Bennamane — Robotics & AI Engineer",
+    title: "Mohamed Bennamane | Robotics & AI Engineering Student",
     description:
-      "Engineering student at NHSAST building autonomous robots, web platforms used by 1,500+ visitors, and co-author of Analysis II, a real analysis textbook published by OPU. Team Delta · Epsilite · IEEE NHSAST.",
+      "Engineering student at NHSAST co-authoring Analysis II (OPU, 2026), leading DELTA UAV's Flight Department, managing Epsilite (18,000+ views), and building AI pipelines and web platforms.",
     url: SITE_URL,
     siteName: "Mohamed Bennamane",
     locale: "en_US",
@@ -53,35 +59,35 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Mohamed Bennamane — Robotics & AI Engineer | NHSAST Algeria",
+        alt: "Mohamed Bennamane | Robotics & AI Engineering Student, NHSAST Algeria",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Bennamane — Robotics & AI Engineer",
+    title: "Mohamed Bennamane | Robotics & AI Engineering Student",
     description:
-      "Robotics student at NHSAST, Algeria. Building autonomous robots, web platforms, and co-author of a nationally published real analysis textbook.",
+      "Autonomous systems engineering student at NHSAST, Algeria. Co-author of Analysis II (OPU, 2026), DELTA UAV Flight Department Manager, Epsilite Manager.",
     images: [`${SITE_URL}/og-image.png`],
   },
 };
 
-// JSON-LD structured data for Person + WebSite
+// JSON-LD structured data for Person + WebSite + Book
 const jsonLdPerson = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Mohamed Bennamane",
   givenName: "Mohamed",
   familyName: "Bennamane",
-  jobTitle: "Robotics & AI Engineering Student",
+  jobTitle: "Autonomous Systems & Robotics Engineering Student",
   description:
-    "Second-year preparatory engineering student at NHSAST specializing in autonomous systems. Team Delta robotics member, Epsilite co-founder, co-author of Analysis II (OPU, 2026), IEEE NHSAST AI Manager.",
+    "Second-year preparatory engineering student at NHSAST specializing in autonomous systems. Co-author of Analysis II (OPU, 2026), Flight Department Manager at DELTA UAV, Epsilite Manager, and Co-Founder & Head of Marketing at Synexia.Dz.",
   url: SITE_URL,
   image: `${SITE_URL}/og-image.png`,
   email: "mailto:mbennamane4@gmail.com",
   affiliation: {
     "@type": "EducationalOrganization",
-    name: "NHSAST — National Higher School of Autonomous Systems Technologies",
+    name: "NHSAST, National Higher School of Autonomous Systems Technology",
     url: "https://nhsast-info.vercel.app",
     address: {
       "@type": "PostalAddress",
@@ -91,25 +97,33 @@ const jsonLdPerson = {
     },
   },
   memberOf: [
-    { "@type": "Organization", name: "Team Delta", description: "NHSAST robotics competition team" },
-    { "@type": "Organization", name: "IEEE NHSAST", description: "IEEE student branch at NHSAST" },
-    { "@type": "Organization", name: "ASTCS", description: "NHSAST scientific club" },
+    { "@type": "Organization", name: "DELTA UAV (Team Delta)", description: "NHSAST UAV team preparing for the IMechE UAS Challenge 2028; Flight Department Manager" },
+    { "@type": "Organization", name: "Epsilite", description: "NHSAST peer-learning platform and academic initiative; Manager and peer-instructor" },
+    { "@type": "Organization", name: "Synexia.Dz", description: "Industry 4.0 startup; Co-Founder and Head of Marketing Department" },
+    { "@type": "Organization", name: "UNAFALLABLES", description: "Philosophical and engineering debate competition; Founder and Organizer" },
   ],
   knowsAbout: [
     "Robotics",
     "Autonomous Systems",
+    "Flight Control (PX4, ArduPilot)",
+    "ROS 2",
+    "STM32",
     "ESP32",
     "Arduino",
     "Motor Control",
     "PID Control",
+    "C",
     "C++",
-    "Python",
     "SolidWorks",
-    "Fusion 360",
+    "KiCad",
+    "EasyEDA",
     "3D Printing",
     "LaTeX",
     "Next.js",
+    "TypeScript",
+    "Supabase",
     "AI Agents",
+    "Context Engineering",
   ],
   sameAs: [
     "https://github.com/mohamed14-bm",
@@ -124,7 +138,7 @@ const jsonLdWebSite = {
   name: "Mohamed Bennamane",
   url: SITE_URL,
   description:
-    "Personal portfolio of Mohamed Bennamane — robotics & autonomous systems engineering student at NHSAST, Algeria.",
+    "Personal portfolio of Mohamed Bennamane, autonomous systems and robotics engineering student at NHSAST, Algeria.",
   author: { "@type": "Person", name: "Mohamed Bennamane" },
 };
 

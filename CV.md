@@ -5,15 +5,16 @@
 Sidi Abdellah, Algiers, Algeria
 
 - **Email:** [mbennamane4@gmail.com](mailto:mbennamane4@gmail.com)
-- **Telegram:** [@MohamedBennamne](https://t.me/MohamedBennamne)
+- **Portfolio:** [mohamed-bennamane.vercel.app](https://mohamed-bennamane.vercel.app)
 - **GitHub:** [github.com/mohamed14-bm](https://github.com/mohamed14-bm)
 - **LinkedIn:** [linkedin.com/in/mohamed-bennamane-22402b264](https://www.linkedin.com/in/mohamed-bennamane-22402b264/)
+- **Telegram:** [@MohamedBennamne](https://t.me/MohamedBennamne)
 
 ---
 
 ## Profile
 
-Autonomous systems and robotics engineering student at the National Higher School of Autonomous Systems Technology (NHSAST). Combines embedded control systems, competitive robotics, and mechanical design with modern software engineering and academic authoring. Proven track record in student leadership as AI Manager at IEEE NHSAST and Event Manager at ASTCS, co-author of the nationally published textbook *Analysis II: A Comprehensive Course in Real Analysis* (OPU, 2026), sole author of a 219 page university real analysis textbook, and co-founder of academic platforms serving hundreds of students.
+Autonomous systems and robotics engineering student at the National Higher School of Autonomous Systems Technology (NHSAST). Combines flight control and embedded robotics with full-stack software engineering, multi-agent automation, and published mathematical authoring. Co-author of *Analysis II: A Comprehensive Course in Real Analysis* (published by OPU, December 2026), Flight Department Manager at DELTA UAV, Manager at Epsilite, and Co-Founder & Head of Marketing Department at Synexia.Dz.
 
 ---
 
@@ -21,16 +22,14 @@ Autonomous systems and robotics engineering student at the National Higher Schoo
 
 ### National Higher School of Autonomous Systems Technology (NHSAST)
 
-**Preparatory Cycle in Autonomous Systems & Robotics Engineering** | Algiers, Algeria
-**2024 – Present (2nd Year)**
+**Preparatory Cycle in Autonomous Systems & Robotics Engineering** | Sidi Abdellah, Algiers, Algeria
+**2025 – Present (Expected 2030 · 2nd Year, Semester 3)**
 
-- Core Curriculum: Autonomous Systems, Embedded Microcontrollers, Control Theory, PID Tuning, Mechatronics, Kinematics, Circuit Theory, Real Analysis, Engineering Mathematics, C/C++ Programming
-- Academic Focus: Bridging theoretical analysis with physical hardware implementation (sensor integration, motor actuation, telemetric tracking)
+- Core Curriculum: Real Analysis, Numerical Analysis, Algebra, Statistics, Physics (Mechanics, Oscillators, Thermodynamics), Fluid Mechanics, Mechanics of Rigid Bodies, General Electricity, Digital Logic, Data Structures & Algorithms, Autonomous Systems, Embedded Microcontrollers, PID Control, C/C++ Programming
 
 ### High School Baccalaureate
 
-**Mathematics & Mathematical Technique Stream**
-**Graduated: 2025**
+**Mathematics Stream** | **2025**
 
 ---
 
@@ -38,128 +37,122 @@ Autonomous systems and robotics engineering student at the National Higher Schoo
 
 | Domain | Skills |
 |---|---|
-| **Robotics & Embedded** | ESP32, Arduino, Motor Control, Sensor Integration, Circuit Design, PID Control |
-| **AI & Automation** | Agents Fine Tuning, AI Assisted Development, n8n Workflows |
-| **Programming** | C, C++, Python, TypeScript, JavaScript, Embedded C |
-| **CAD & Fabrication** | SolidWorks, Fusion 360, 3D Printing, Chassis Design |
-| **Technical Writing** | LaTeX, TikZ, Markdown, Pedagogical Templates, Textbook Authoring |
-| **Web & Cloud** | Next.js, React, Tailwind CSS, Supabase, Vercel, Leaflet.js, i18n (EN/AR RTL) |
-
----
+| **Robotics & Embedded** | Autonomous Systems, Flight Control (PX4, ArduPilot), ROS 2, Gazebo, STM32, ESP32, Arduino, Sensor Integration, PID Control, Motor Control |
+| **AI & Automation** | Agents Fine-Tuning, Multi-Agent Context Engineering, Automated QA Verifiers, LLM APIs & MCP, AI-Assisted Development, n8n, Telegram Webhooks |
+| **Programming** | C, C++, Embedded C (Arduino) |
+| **CAD & Fabrication** | SolidWorks, KiCad, EasyEDA, 3D Printing, Chassis Design |
+| **Technical Writing** | LaTeX, TikZ, SymPy Verification, Markdown, Pedagogical Templates, Textbook Authoring |
+| **Web & Cloud** | Next.js, React, TypeScript, Tailwind CSS, Supabase, Upstash Redis, Leaflet.js, Bilingual i18n (EN/FR/AR RTL) |
 
 ## Leadership & Social Skills
 
-- Leadership, Project Management, Public Speaking
-- Event Organization, Team Coordination, Debate & Communication
+- Technical Leadership, Department & Project Management, Event Organization
+- Public Speaking, Team Coordination, Debate & Structured Argumentation, Peer Instruction & Mentoring
 
 ---
 
-## Leadership & Extracurricular Roles
-
-### AI Manager — IEEE NHSAST Student Branch
-
-*September 2025 – Present*
-
-- Leading artificial intelligence initiatives, technical workshops, and developer education for engineering students
-- Mentoring peers on AI tools, fine tuning workflows, and autonomous algorithmic development
-
-### Event Manager — ASTCS
-
-*September 2025 – Present*
-
-- Managed flagship institutional events including Seed 2 and the AST Birthday Celebration
-- Serving on the organizing committee for the upcoming AST Festival, coordinating multi-category robotics competitions, speaker lineups, and sponsor logistics
-
-### Founder & Organizer — Unfalables Debate Competition
-
-*2025 – Present*
-
-- Created a structured collegiate debate competition focused on philosophical and engineering dilemmas
-- Designed timed debate round rules, topic frameworks, and evaluation rubrics for teams arguing opposing viewpoints
-
-### Co-Founder & Academic Program Manager — Epsilite
-
-*2024 – Present*
-
-- Co-founded a peer-to-peer volunteer tutoring program supporting preparatory engineering students at NHSAST
-- Taught Analysis 2 (calculus) alongside faculty members and managed the first-year tutoring program
-- Designed Markdown-to-LaTeX templates enabling multiple student instructors to typeset publication-quality resources without prior LaTeX expertise
-- Built the [Epsilite Web Platform](https://epsilite.vercel.app) (Next.js, Supabase): 335 files across 31 modules, admin tools for 18 teacher-admins, and custom analytics (action-split view logging, live presence tracking). 18,273 document views since July 2026; 14,895 pageviews from 2,903 unique visitors in the last 30 days; record day of 1,255 views from 191 students; study sessions hosting 35+ attendees
-
-### Creator — Epsilite Agent & Epsilite ICM Agent (AI Content Pipeline)
-
-*October 2026 – Present*
-
-- Engineered a closed-loop AI pipeline that syncs course material, drafts LaTeX summaries, exercise sets, exams, corrections, and cheat sheets, runs staged QA gates, and publishes after human approval via Telegram
-- Built a second staged, folder-based engine (under 8k tokens per stage, on-disk check gates) and benchmarked both over 63 verified runs to route each document type to the best engine
-- Produced 215 of Epsilite's 327 live PDFs (65.7%), driving 68.3% of all document views; 332 unique PDFs, 2,673 pages, and 259,507 lines of LaTeX; full coverage of all 9 Semester 3 modules
-
----
-
-## Publications & Technical Authoring
-
-### Analysis 1 Companion Book
-
-**219 Pages · Sole Author · LaTeX & TikZ (2025–2026)**
-
-- Authored a comprehensive 219 page university textbook for first year autonomous systems engineering students
-- Integrated pure mathematical rigor (real numbers, sequences, continuity, differentiability, Landau asymptotics) with engineering applications: ADC floor quantization, discrete proportional control error bounds, scalar Kalman style measurement variance updates, and attitude angle estimation
-- Curated three tier progressive problem sets from French CPGE (Math Sup/Spe), Algerian national competitions, Exo7, BibMath, and MIT OpenCourseWare
-- Designed pedagogical tools: Proof Strategy Menu, Cross Chapter Logical Traps with counterexamples, mock midterms and final exams, and step by step corrections
+## Publications & Authored Books
 
 ### Analysis II: A Comprehensive Course in Real Analysis (with Dr. Ahmed Zeglaoui)
 
-**288 Pages · Co-Author · Published by OPU (Office des Publications Universitaires), Algeria · December 2026**
+**288 Pages · First Author (Student Co-Author) · Officially Published by OPU (Algeria) · December 2026**
 
-- Co-authored a 288 page English-language real analysis textbook for L1 students (MI, ST, and higher-school preparatory classes), aligned with the official national curriculum: Taylor expansions, Riemann integration, integral calculation, differential equations, and functions of several variables
-- Four appendices covering improper integrals, functions defined by an integral (Gamma and Beta functions), four examination papers, and complete step-by-step solutions; 95 graded exercises across three difficulty levels, all solved
-- Typeset entirely in LaTeX with eight custom vector figures; 23+ revision rounds of mathematical, pedagogical, and visual review to a zero-warning press proof
-- Listed on the national University Digital Library ([udl.opu.dz](https://udl.opu.dz/book-details/fztx57wjwu)); announced by OPU and NHSAST and covered by El Khabar, El Janoub El Kabir, and Echorouk Online
+- Independent English-language real analysis textbook for L1 students (MI, ST, and higher-school preparatory classes), aligned with the official national curriculum: Taylor expansions, Riemann integration, integral calculation, differential equations, and functions of several variables
+- Four appendices covering improper integrals, functions defined by an integral (Gamma and Beta functions), four examination papers, and 96 pages of complete step-by-step solutions; 95 graded exercises across three difficulty levels, all solved
+- Typeset entirely in LaTeX with eight custom vector figures; 23+ revision rounds to a zero-warning press proof, with all 346 final answers verified line by line
+- Listed on the national University Digital Library ([udl.opu.dz/book-details/fztx57wjwu](https://udl.opu.dz/book-details/fztx57wjwu)); announced by OPU and NHSAST (Dec 22, 2026) and covered by El Khabar, El Janoub El Kabir (Dec 24, 2026, Issue 1151, p. 6), and Echorouk Online
+
+### Analysis I Companion Book
+
+**219 Pages · Sole Author · In Review (Planned OPU Publication) · LaTeX & TikZ**
+
+- Authored and typeset a 219-page companion textbook (grown across 5 drafts from 167 pages) spanning real numbers, sequences, continuity, differentiability, and Landau asymptotics
+- Integrated autonomous systems engineering applications: ADC floor quantization, discrete proportional control error bounds, scalar Kalman variance updates, and attitude estimation
+- Curated three-tier problem sets adapted from French CPGE Math Sup/Spé, Algerian national competitions, Exo7, BibMath, and MIT OpenCourseWare, alongside Proof Strategy Menus, Cross-Chapter Logical Traps, mock exams, and full solutions
+
+---
+
+## Leadership & Roles
+
+### Flight Department Manager & V0 Test Pilot | DELTA UAV (Team Delta)
+
+*November 2026 – Present*
+
+- One of five founding Department Managers (Mechanics, Electronics/Team Leader, Autonomy, Marketing, Flight) preparing NHSAST's UAV team for the IMechE UAS Challenge 2028
+- Owns flight control software, aircraft stabilisation and hold modes, air-to-ground telemetry software, and local test piloting for V0 (manual quadcopter proof-of-concept)
+- Authored an 18-page LaTeX benchmark comparing PX4 vs ArduPilot for STM32H743, planned ESP32-S3 DroneBridge telemetry, assembled an Ubuntu 24.04 + ROS 2 Jazzy + Gazebo setup kit and onboarding lab, and wrote the department charter, recruitment plan, and 10-slide interactive deck
+- Earlier with Team Delta: competed in 6 AST Festival competitions (All-terrain, Autonomous sumo, Innovation, Line follower, Maze solver, Rocket league) and built the team showcase website ([delta-team-robotics.vercel.app](https://delta-team-robotics.vercel.app/))
+
+### Manager & Peer-Instructor (Analysis 2) | Epsilite
+
+*2025 – Present (Promoted to Manager November 2026)*
+
+- Joined an informal 2024 initiative (3 students holding monthly study sessions) and transformed it into NHSAST's principal study source, organizing 21 volunteer educators on the roster and serving as peer-instructor for Analysis 2
+- Built the [Epsilite Web Platform](https://epsilite.vercel.app) (Next.js, TypeScript, Supabase): 335 downloadable files (327 live PDFs) across 31 modules and 4 semesters, admin tools for 18 educator accounts, Markdown-to-LaTeX contributor templates, and custom action-split analytics plus live presence tracking
+- Reached 18,273 document views (Jul 1 to Dec 28, 2026; 6.1x jump in November), 14,895 pageviews from 2,903 unique visitors (last 30 days), 573 active students, a record day of 1,255 views from 191 students (47 concurrent online), and 35+ attendees per study session
+
+### Co-Founder & Head of Marketing Department | Synexia.Dz
+
+*November 2026 – Present*
+
+- Co-founded an Algerian Industry 4.0 startup building on-premise AI invoice digitisation (Flutter Synexia Manager, FastAPI Tenant Server v2.1, local Ollama OCR); leads the Marketing Department across a 5-department team
+- Built the 9-page trilingual showcase website (Next.js, EN/FR/AR RTL) and EN/FR client waitlist forms; secured first confirmed client (Scientific and Technological Hub of Sidi Abdellah)
+
+### Founder & Organizer | UNAFALLABLES Debate Competition
+
+*2025 – Present*
+
+- Created a collegiate philosophical and engineering debate competition; authored rules, timed multi-round format, topic frameworks, and a 5-page Arabic judging rubric (3 judges, 20-point scale, 10-item logical fallacy checklist)
+
+### Slides & Certificate Design | ASTCS *(Past Role)*
+
+*September 2025 – 2026*
+
+- Designed interactive presentation slides for AST Birthday, FAST, and AST Festival (opening deck covering 9 senior and 4 junior competitions)
+- Built an automated Python + PyMuPDF + Google Sheets pipeline generating 414 individual PDF certificates across 220 AST Festival participants
 
 ---
 
 ## Engineering & Software Projects
 
-### NHSAST-Info — School Orientation Platform
+### Epsilite Agent & Epsilite ICM Agent (Multi-Agent Publishing Pipeline)
 
-**Next.js, Tailwind CSS, i18n (EN/AR RTL), Vercel**
+**AI Agents, Context Engineering, Python, SymPy, LaTeX, Supabase, Telegram Bot API**
 
-- Built a centralized orientation website for prospective engineering students to address misleading admissions information
-- Authored specialization guides written by students in each field, covering career paths, market outlook, and honest advice
-- Implemented full Arabic localization with seamless RTL rendering
-- Recorded 1,500+ visitors during the specialty choosing period; multiple students cited the site as the primary reason they chose NHSAST
-- [nhsast-info.vercel.app](https://nhsast-info.vercel.app)
+- Engineered a closed-loop pipeline syncing Google Classroom coursework, drafting LaTeX summaries, sets, exams, corrections, and cheat sheets, and publishing via Telegram exact-diff approval
+- Built a staged folder-based ICM engine (315/315 context packs under 8k tokens, on-disk check gates, 0 broken links across 311 files) and 25 Python verification tools (SymPy math checks, visual QA, LaTeX/exam verifiers, anti-slop audit; 32 scored docs mean 8.71/10)
+- Benchmarked both engines across 63 verified runs (Agent-Max 35.11/40 vs ICM-Max 34.79/40); produced 215 of Epsilite's 327 live PDFs (65.7%, driving 68.3% of all views), 332 unique PDFs and 2,673 pages across all 9 Semester 3 modules, plus Medicine by Epsilite (13 French Medicine and Dental modules, 217 PDFs, 181 figures)
 
-### Expand Trips Tracker — Real Time Bus Telemetry
+### NHSAST-Info (Bilingual School Orientation Platform)
 
-**Next.js, Telegram Bot API, Vercel KV, Leaflet.js, TypeScript**
+**Next.js, TypeScript, Supabase, Tailwind CSS, i18n (EN/AR RTL), Vercel** | [nhsast-info.vercel.app](https://nhsast-info.vercel.app)
 
-- Engineered a zero cost real time tracking solution for school trips eliminating constant teacher phone calls from parents
-- Integrated Telegram Live Location via webhooks into Vercel KV, streaming GPS coordinates onto a Leaflet map with bus recentering and Google Maps ETA deep links
-- Privacy by default: location telemetry auto-deletes after 2 hours; runs entirely on free tiers (\$0/month)
+- Solo built a 23-page bilingual orientation platform (166 commits, 11-page custom CMS, 7 Supabase tables) with student-written specialization guides, facility hours, Students' Opinion page, and seamless Arabic RTL for parents
+- Served 1,500+ visitors during baccalaureate specialty selection; multiple incoming students cited it as their main reason for choosing NHSAST
 
-### Team Delta Robotics — AST Festival
+### Expand Trips Tracker (Real-Time Bus GPS Telemetry)
 
-**ESP32, SolidWorks, PCB Design, Embedded C, Next.js, Tailwind CSS**
+**Next.js, TypeScript, Telegram Bot API, Upstash Redis, Leaflet.js** | [expand-trips-tracker.vercel.app](https://expand-trips-tracker.vercel.app)
 
-- Active team member building entries across 7 competition categories: Sumo Robot, Dog Robot, Rocket League, All-Terrain 6-Wheel Rocker-Bogie Rover, Maze Solver, Line Follower, and an Innovation Project
-- Contributing to SolidWorks CAD design, mechanical chassis fabrication, 3D printing, and embedded firmware
-- Built the Team Delta showcase website with CAD renders, specs, and build photos for visitors and sponsors
+- Authored the PRD and built a $0/month live bus tracker: Telegram Live Location webhook into Upstash Redis, `s-maxage=5` edge caching (<2,500 KV commands/trip), Leaflet parent map, battery-saving polling pause, and 2-hour automatic TTL erasure
 
-### POLYMAZE Autonomous Maze-Solver Robot
+### POLYMAZE Autonomous Maze-Solver Robot (6th Edition, Team EL7INKA)
 
-**ESP32, SolidWorks, 3D Printing, C++, L298N Driver, QTR Sensors**
+**ESP32, PID Control, Sensor Integration, C++, SolidWorks, 3D Printing**
 
-- Designed an autonomous maze-navigating robot with a custom SolidWorks 3D-printed chassis, battery slide-in mounts, and dedicated PCB compartments
-- Programmed maze-traversing algorithms in C++ for an ESP32 microcontroller paired with reflectance sensor arrays and H-bridge motor drivers
-- Resolved an emergency hardware burnout 2 hours before deadline by rebuilding the entire circuit on a breadboard; qualified for Phase 2 and finished 3rd in group
+- Solo competitor (organized by VIC and El-Maarifa Scientific Association); designed SolidWorks 3D-printed chassis and C++ PID/maze-solving firmware
+- Rebuilt the circuit on a breadboard with a borrowed ESP32-S3 and L298N 2 hours before deadline after an ESP32 burnout; qualified for Phase 2, finished 3rd in group, awarded Certificate of Participation (17 Aug 2026)
+
+### Additional Builds & Tools
+
+- **Roboko 2026 (In progress):** Autonomous sumo robot with SolidWorks chassis, noise-isolated KiCad I2C/ToF PCB, embedded C/C++ firmware, and PETG/PLA+ print profiles
+- **Eurix (MVP, [eurix.vercel.app](https://eurix.vercel.app)):** Invite-only math video platform (Next.js, Supabase RLS, 8 tables, 5 API routes, resumable Bunny Stream TUS uploads, HMAC-SHA256 webhooks, PostgreSQL interval-merging analytics)
+- **OpenCode Dashboard (Local tool):** AI coding-agent observability app (React, Recharts, Express 21-endpoint REST proxy across 5 views)
+- **Telegram Summary Bot:** Async Python + SQLite (WAL) + Gemini Flash REST bot (449 LOC) for owner-restricted `/summary [hours]` group digests
+- **NHSAST Space ([github.com/mohamed14-bm/nhsast-space](https://github.com/mohamed14-bm/nhsast-space)):** Refactored React/Vite academic portal hosting 126 files (18.5% CTR, 5.6 avg Google Search position over 3 months)
 
 ---
 
 ## Languages
 
-| Language | Proficiency |
-|---|---|
-| **Arabic** | Native |
-| **English** | Full professional proficiency |
-| **French** | Professional working proficiency |
+Arabic, English, French

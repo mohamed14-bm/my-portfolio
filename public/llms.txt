@@ -1,32 +1,35 @@
 # Mohamed Bennamane
 
-> Robotics & AI engineering student at NHSAST (National Higher School of Autonomous Systems Technologies), Sidi Abdellah, Algiers, Algeria.
+> Autonomous systems and robotics engineering student at NHSAST (National Higher School of Autonomous Systems Technology), Sidi Abdellah, Algiers, Algeria.
 
 ## About
 
-Second-year preparatory engineering student at NHSAST. Active member of Team Delta, NHSAST's competitive robotics team preparing for the AST Festival with 7 competition entries. Co-manages Epsilite, a volunteer tutoring program, and built its platform and the Epsilite Agent AI content pipeline. AI Manager at IEEE NHSAST. Event Manager at ASTCS. Co-author of *Analysis II: A Comprehensive Course in Real Analysis* (288 pages, with Dr. Ahmed Zeglaoui), published by Algeria's University Publications Office (OPU) in December 2026. Sole author of the 219-page Analysis I Companion Book.
+Second-year preparatory engineering student at NHSAST (2025 to 2030). Co-author of *Analysis II: A Comprehensive Course in Real Analysis* (288 pages, with Dr. Ahmed Zeglaoui), published independently by Algeria's University Publications Office (OPU) in December 2026. Sole author of the 219-page *Analysis I Companion Book* (in review for planned OPU publication). Manager and peer-instructor at Epsilite, where he built the platform and the Epsilite Agent AI content pipeline. Flight Department Manager and V0 test pilot at DELTA UAV (Team Delta), preparing for the IMechE UAS Challenge 2028. Co-Founder and Head of Marketing Department at Synexia.Dz. Founder of the UNAFALLABLES debate competition.
 
 ## Projects
 
-- **NHSAST-Info**: Informational web platform about NHSAST with Arabic RTL support. 1,500+ visitors during specialty-choosing period. Solo project.
-- **Epsilite**: Volunteer tutoring program and web platform for NHSAST students. 18,273 document views since July 2026; 14,895 pageviews from 2,903 unique visitors in the last 30 days; record day of 1,255 views from 191 students. Co-founded and co-managed.
-- **Epsilite Agent & ICM Agent**: AI content pipeline (Classroom sync, LaTeX drafting, staged QA gates, Telegram human approval, publishing). Produced 215 of Epsilite's 327 live PDFs (65.7%), driving 68.3% of all views; 332 unique PDFs, 2,673 pages, 259,507 lines of LaTeX; all 9 Semester 3 modules covered.
-- **Analysis II: A Comprehensive Course in Real Analysis**: 288-page English-language real analysis textbook co-authored with Dr. Ahmed Zeglaoui, published by OPU (Office des Publications Universitaires, Algeria) in December 2026. 5 chapters, 4 appendices, 95 graded exercises, 4 solved exams. Listed on the University Digital Library: https://udl.opu.dz/book-details/fztx57wjwu. Covered by El Khabar, El Janoub El Kabir, and Echorouk Online.
-- **Analysis I Companion Book**: 219-page real analysis textbook, sole author. Blends rigorous theory with autonomous systems engineering applications.
-- **POLYMAZE Robot**: ESP32-based autonomous maze-solving robot. Designed chassis in SolidWorks, 3D-printed, programmed in C++.
-- **Team Delta (AST Festival)**: 7 robot entries — dog robot, sumo, rocket league, all-terrain rover, maze solver, line follower, innovation project.
-- **Expand Trips Tracker**: Real-time school bus tracking via Telegram Live Location + Leaflet maps. Zero-cost deployment.
+- **Analysis II: A Comprehensive Course in Real Analysis**: 288-page English-language real analysis textbook co-authored with Dr. Ahmed Zeglaoui, published by OPU (Algeria) in December 2026. 5 chapters, 4 appendices, 95 graded exercises, 4 solved exams, 346/346 answers verified. Independent of Epsilite. UDL: https://udl.opu.dz/book-details/fztx57wjwu. Covered by El Khabar, El Janoub El Kabir, and Echorouk Online.
+- **Epsilite**: Academic platform and peer-learning program for NHSAST students. Joined in 2025 (then 3 students meeting monthly) and grew it into NHSAST's main study source: 18,273 document views since July 2026, 14,895 pageviews from 2,903 unique visitors in the last 30 days, record day of 1,255 views from 191 students. https://epsilite.vercel.app
+- **Epsilite Agent & ICM Agent**: AI content pipeline (Classroom sync, LaTeX drafting, 25 Python verifiers including SymPy checks, staged QA gates under 8k tokens, Telegram approval). Produced 215 of Epsilite's 327 live PDFs (65.7%), driving 68.3% of all views; 332 unique PDFs and 2,673 pages across all 9 Semester 3 modules, plus 13 Medicine and Dental modules in French.
+- **DELTA UAV (Team Delta)**: Flight Department Manager and V0 test pilot for NHSAST's IMechE UAS Challenge 2028 team (STM32H743, PX4 vs ArduPilot 18-page benchmark, ESP32-S3 DroneBridge, ROS 2 Jazzy + Gazebo). Competed in 6 AST Festival competitions and built the team showcase site: https://delta-team-robotics.vercel.app/
+- **NHSAST-Info**: Bilingual school orientation platform with Arabic RTL and custom CMS (166 commits, 23 pages, 7 Supabase tables). 1,500+ visitors during specialty selection. https://nhsast-info.vercel.app
+- **Synexia.Dz**: Co-Founder and Head of Marketing Department at an Algerian Industry 4.0 startup (on-premise invoice OCR). Built the 9-page EN/FR/AR RTL showcase site. First client: Scientific and Technological Hub of Sidi Abdellah.
+- **Expand Trips Tracker**: Live $0/month school bus GPS tracker using Telegram Live Location, Upstash Redis (2-hour TTL), edge caching, and Leaflet.js. https://expand-trips-tracker.vercel.app
+- **POLYMAZE Maze-Solver Robot**: Solo entry (6th edition, Team EL7INKA). ESP32 burned out 2 hours before deadline; rebuilt on a breadboard, qualified for Phase 2, 3rd in group. Certificate of Participation (17 Aug 2026).
+- **Analysis I Companion Book**: 219-page sole-author real analysis textbook connecting theory to autonomous systems engineering. In review for planned OPU publication.
+- **Smaller builds**: Roboko 2026 sumo robot (SolidWorks, KiCad noise-isolated I2C/ToF PCB), AST Festival automated certificate generator (414 certificates for 220 participants) and opening slides, Eurix video platform MVP (Bunny Stream TUS, HMAC webhooks, SQL interval merge; https://eurix.vercel.app), OpenCode Dashboard (21 REST endpoints), Telegram Summary Bot (Python, SQLite WAL, Gemini Flash), NHSAST Space maintainer (126 files; https://github.com/mohamed14-bm/nhsast-space).
 
 ## Skills
 
-ESP32, Arduino, Motor Control, Sensor Integration, Circuit Design, PID Control, C, C++, Python, SolidWorks, Fusion 360, 3D Printing, Chassis Design, LaTeX, TikZ, Next.js, Tailwind CSS, AI Agents, n8n Workflows
+Autonomous Systems, Flight Control (PX4, ArduPilot), ROS 2, Gazebo, STM32, ESP32, Arduino, Motor Control, Sensor Integration, PID Control, Agents Fine-Tuning, Multi-Agent Context Engineering, Automated QA Verifiers, n8n, Telegram Webhooks, C, C++, Embedded C (Arduino), Next.js, React, TypeScript, Tailwind CSS, Supabase, Redis, SolidWorks, KiCad, EasyEDA, 3D Printing, LaTeX, TikZ, SymPy Verification.
 
 ## Roles
 
-- AI Manager at IEEE NHSAST
-- Event Manager at ASTCS
-- Analysis 2 Teacher at Epsilite
-- Team Delta Robotics Member
+- Flight Department Manager & V0 Test Pilot, DELTA UAV (Team Delta) (Nov 2026 – Present)
+- Manager & Peer-Instructor (Analysis 2), Epsilite (2025 – Present; Manager since Nov 2026)
+- Co-Founder & Head of Marketing Department, Synexia.Dz (Nov 2026 – Present)
+- Founder & Organizer, UNAFALLABLES Debate Competition (2025 – Present)
+- Slides & Certificate Design, ASTCS (Sep 2025 – 2026, Past)
 
 ## Links
 
