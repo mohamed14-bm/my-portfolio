@@ -41,7 +41,7 @@ const languages = ["Arabic", "English", "French"];
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 robotics-surface border-t-2 border-dashed border-border/70">
+    <section id="about" className="relative py-16 sm:py-24 robotics-surface border-t-2 border-dashed border-border/70">
       <WavyDivider />
       {/* Background Technical Blueprint Motifs */}
       <RoboticsMotif kind="rover" className="section-network-motif" />
@@ -60,8 +60,8 @@ export default function About() {
 
         {/* Narrative Notebook Sheet with Tape */}
         <ScrollReveal delay={80}>
-          <SketchCard decoration="tape" rotation="slight-left" className="p-7 sm:p-10 mb-16 shadow-sketch-lg">
-            <div className="space-y-5 font-body text-xl sm:text-2xl leading-relaxed text-muted">
+          <SketchCard decoration="tape" rotation="slight-left" className="p-5 sm:p-10 mb-12 sm:mb-16 shadow-sketch-lg">
+            <div className="space-y-5 font-body text-lg sm:text-2xl leading-relaxed text-muted">
               <p>
                 I&apos;m a second year preparatory engineering student at{" "}
                 <span className="text-foreground font-bold underline decoration-wavy decoration-accent underline-offset-4">
@@ -118,7 +118,7 @@ export default function About() {
         </ScrollReveal>
 
         {/* Technical Skills Section */}
-        <div id="skills" className="mb-16">
+        <div id="skills" className="mb-12 sm:mb-16 scroll-mt-24">
           <ScrollReveal>
             <h3 className="font-heading text-3xl font-bold text-foreground mb-8">
               Skills &amp; Technologies

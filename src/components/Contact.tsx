@@ -41,14 +41,14 @@ const channels = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-24 robotics-surface border-t-2 border-dashed border-border/70">
+    <section id="contact" className="relative py-16 sm:py-24 robotics-surface border-t-2 border-dashed border-border/70">
       <WavyDivider />
       {/* Background Technical Blueprint Motif */}
       <RoboticsMotif kind="rf-telemetry" className="section-rf-motif" />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 relative z-10">
         <ScrollReveal variant="header">
-          <div className="mb-12">
+          <div className="mb-10 sm:mb-12">
             <div className="orange-bar" />
             <h2 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
               Get in Touch
@@ -60,7 +60,7 @@ export default function Contact() {
         </ScrollReveal>
 
         {/* Contact links grid as tactile calling cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-2xl mb-12 sm:mb-16">
           {channels.map((ch, idx) => (
             <ScrollReveal key={ch.label} variant="pop" delay={idx * 80}>
               <Link
@@ -74,7 +74,7 @@ export default function Contact() {
                   borderRadius: "20px 255px 20px 255px / 255px 20px 255px 20px",
                 }}
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 min-w-0">
                   <div
                     className="w-11 h-11 border-2 border-border bg-paper flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-white shadow-sketch-sm transition-all duration-100"
                     style={{
@@ -83,11 +83,11 @@ export default function Contact() {
                   >
                     {ch.icon}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="font-body text-sm font-bold text-muted">
                       {ch.label}
                     </div>
-                    <div className="font-body text-lg font-bold text-foreground">
+                    <div className="font-body text-lg font-bold text-foreground break-words">
                       {ch.value}
                     </div>
                   </div>

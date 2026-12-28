@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import WavyDivider from "@/components/WavyDivider";
@@ -195,8 +195,43 @@ const projects: Project[] = [
   },
 ];
 
+function ProjectLinks({ links, className = "" }: { links: Project["links"]; className?: string }) {
+  if (!links.length) return null;
+  return (
+    <div className={`flex-wrap items-center gap-2 ${className}`}>
+      {links.map((link) => (
+        <Link
+          key={link.label}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 min-h-10 font-body text-base font-bold px-3 py-1 border-2 border-border bg-paper-bright text-foreground hover:bg-accent hover:text-white shadow-sketch-sm transition-all duration-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-sketch-none"
+          style={{
+            borderRadius: "120px 15px 100px 12px / 12px 100px 12px 120px",
+          }}
+        >
+          <span>{link.label}</span>
+          <ArrowUpRight size={15} className="stroke-[2.5]" />
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [expanded, setExpanded] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+
+  // Folding a long case note on a phone would leave the reader far below the card.
+  function toggleNotes() {
+    const next = !expanded;
+    setExpanded(next);
+    const card = cardRef.current;
+    if (!next && card && card.getBoundingClientRect().top < 0) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    }
+  }
 
   const isPostIt = project.id === "epsilite";
   const hasTape = project.id === "analysis-2-book";
@@ -204,11 +239,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const isEpsilite = project.id === "epsilite";
   const isAgent = project.id === "epsilite-agent";
   const number = String(index + 1).padStart(2, "0");
-  const tilts = ["rotate-0.5", "-rotate-0.5", "rotate-0", "-rotate-1", "rotate-1", "-rotate-0.5", "rotate-0.5"];
-  const tilt = tilts[index % tilts.length];
+  // Tilts stay subtle on phones; an unfolded (very tall) card straightens so its corners don't swing off-screen.
+  const tilts = ["rotate-0.5", "-rotate-0.5", "rotate-0", "-rotate-0.5 sm:-rotate-1", "rotate-0.5 sm:rotate-1", "-rotate-0.5", "rotate-0.5"];
+  const tilt = expanded ? "rotate-0" : tilts[index % tilts.length];
 
   return (
     <article
+      ref={cardRef}
       id={project.id}
       className={`relative scroll-mt-28 wobbly-card transition-all duration-150 border-2 border-border ${
         isPostIt
@@ -223,13 +260,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       {hasTape && <div className="tape-strip" aria-hidden="true" />}
       {isPostIt && <div className="thumbtack-pin" aria-hidden="true" />}
 
-      <div className="p-6 sm:p-8">
+      <div className="p-5 sm:p-8">
         {/* Header row */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             {/* Hand-sketched circled number */}
             <span
-              className="w-8 h-8 border-2 border-border bg-paper flex items-center justify-center font-heading font-bold text-base text-accent shadow-sketch-sm -rotate-2"
+              className="w-8 h-8 shrink-0 border-2 border-border bg-paper flex items-center justify-center font-heading font-bold text-base text-accent shadow-sketch-sm -rotate-2"
               style={{
                 borderRadius: "120px 15px 100px 12px / 12px 100px 12px 120px",
               }}
@@ -237,7 +274,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               {number}
             </span>
             <span
-              className="px-3 py-0.5 border-2 border-border bg-paper text-foreground font-body text-base font-bold shadow-sketch-sm"
+              className="px-3 py-0.5 border-2 border-border bg-paper text-foreground font-body text-[0.95rem] sm:text-base font-bold shadow-sketch-sm leading-snug"
               style={{
                 borderRadius: "120px 15px 100px 12px / 12px 100px 12px 120px",
               }}
@@ -246,27 +283,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            {project.links.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-body text-base font-bold px-3 py-1 border-2 border-border bg-paper-bright text-foreground hover:bg-accent hover:text-white shadow-sketch-sm transition-all duration-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-sketch-none"
-                style={{
-                  borderRadius: "120px 15px 100px 12px / 12px 100px 12px 120px",
-                }}
-              >
-                <span>{link.label}</span>
-                <ArrowUpRight size={15} className="stroke-[2.5]" />
-              </Link>
-            ))}
-          </div>
+          <ProjectLinks links={project.links} className="hidden sm:flex" />
         </div>
 
         {/* Project Title */}
-        <h3 className="font-heading text-3xl sm:text-4xl font-bold text-foreground mb-2">
+        <h3 className="font-heading text-[1.75rem] leading-tight sm:text-4xl sm:leading-normal font-bold text-foreground mb-2">
           {project.title}
         </h3>
 
@@ -294,13 +315,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ))}
         </div>
 
+        {/* Links sit above the notes toggle on phones */}
+        <ProjectLinks links={project.links} className="flex sm:hidden mb-4" />
+
         {/* Expand toggle */}
         <button
           type="button"
-          onClick={() => setExpanded(!expanded)}
+          onClick={toggleNotes}
           aria-expanded={expanded}
           aria-controls={`notes-${project.id}`}
-          className="inline-flex items-center gap-2 font-body text-lg font-bold text-muted hover:text-accent wavy-hover transition-colors cursor-pointer select-none pt-1"
+          className="inline-flex items-center gap-2 min-h-11 font-body text-lg font-bold text-muted hover:text-accent wavy-hover transition-colors cursor-pointer select-none"
         >
           <span>{expanded ? "Fold case notes" : "Read handwritten notes"}</span>
           <ChevronDown
@@ -316,17 +340,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         data-expanded={expanded}
         aria-hidden={!expanded}
         inert={!expanded}
-        className={`notebook-fold grid ${
+        className={`notebook-fold grid grid-cols-[minmax(0,1fr)] ${
           expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="overflow-hidden">
-          <div className="case-notes px-6 sm:px-8 pb-8 pt-5 border-t-2 border-dashed border-border/60 space-y-6 bg-paper-wash/50">
+        <div className="overflow-hidden min-w-0">
+          <div className="case-notes px-5 sm:px-8 pb-7 sm:pb-8 pt-5 border-t-2 border-dashed border-border/60 space-y-6 bg-paper-wash/50">
             <div>
               <h4 className="font-heading text-lg text-accent font-bold mb-1">
                 The Problem
               </h4>
-              <p className="font-body text-xl text-muted leading-relaxed">{project.problem}</p>
+              <p className="font-body text-lg sm:text-xl text-muted leading-relaxed">{project.problem}</p>
             </div>
 
             <div>
@@ -335,7 +359,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               </h4>
               <ul className="space-y-2">
                 {project.what.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2.5 font-body text-xl text-muted leading-relaxed">
+                  <li key={i} className="flex items-start gap-2.5 font-body text-lg sm:text-xl text-muted leading-relaxed">
                     <span className="mt-2 w-2 h-2 rounded-full bg-accent shrink-0" />
                     <span>{item}</span>
                   </li>
@@ -351,14 +375,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <h4 className="font-heading text-lg text-accent font-bold mb-1">
                 My Role
               </h4>
-              <p className="font-body text-xl text-muted leading-relaxed">{project.role}</p>
+              <p className="font-body text-lg sm:text-xl text-muted leading-relaxed">{project.role}</p>
             </div>
 
             <div className="p-4 bg-paper border-2 border-border/80 shadow-sketch-sm rounded-lg">
               <h4 className="font-heading text-lg text-secondary-accent font-bold mb-1">
                 Impact &amp; Outcome
               </h4>
-              <p className="font-body text-xl text-foreground font-bold leading-relaxed">
+              <p className="font-body text-lg sm:text-xl text-foreground font-bold leading-relaxed">
                 {project.impact}
               </p>
             </div>
@@ -371,7 +395,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-24 robotics-surface border-t-2 border-dashed border-border/70">
+    <section id="projects" className="relative py-16 sm:py-24 robotics-surface border-t-2 border-dashed border-border/70">
       <WavyDivider />
       {/* Background Technical Blueprint Motifs */}
       <RoboticsMotif kind="hexacopter-uav" className="section-signal-motif" />

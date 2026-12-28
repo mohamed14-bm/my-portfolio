@@ -1080,7 +1080,7 @@ h1, h2, h3, h4, h5, h6 {
   stroke-width: 1.2;
   stroke-dasharray: 3 4;
 }
-.views-chart .views-grid text { font-size: 9px; }
+.views-chart .views-grid text { font-size: 10.5px; }
 .views-hatch-line { stroke: color-mix(in srgb, var(--accent-secondary) 55%, transparent); stroke-width: 2.2; }
 .views-chart .views-bar {
   fill: url(#views-hatch);
@@ -1090,9 +1090,9 @@ h1, h2, h3, h4, h5, h6 {
 .views-chart .views-bar-hot {
   fill: color-mix(in srgb, var(--accent) 80%, transparent);
 }
-.views-chart .views-value { font-size: 9.5px; font-weight: 700; fill: var(--foreground); }
-.views-chart .views-month { font-family: var(--font-heading); font-size: 13px; font-weight: 700; fill: var(--foreground); }
-.views-chart .views-caption { font-family: var(--font-body); font-size: 12px; }
+.views-chart .views-value { font-size: 11px; font-weight: 700; fill: var(--foreground); }
+.views-chart .views-month { font-family: var(--font-heading); font-size: 14.5px; font-weight: 700; fill: var(--foreground); }
+.views-chart .views-caption { font-family: var(--font-body); font-size: 13.5px; }
 .views-chart .views-axis {
   fill: none;
   stroke: var(--border);
@@ -1106,8 +1106,8 @@ h1, h2, h3, h4, h5, h6 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.views-chart .views-note { font-family: var(--font-heading); font-size: 16px; font-weight: 700; fill: var(--accent); }
-.views-chart .views-note-sub { font-family: var(--font-body); font-size: 12px; fill: var(--muted); }
+.views-chart .views-note { font-family: var(--font-heading); font-size: 18px; font-weight: 700; fill: var(--accent); }
+.views-chart .views-note-sub { font-family: var(--font-body); font-size: 13.5px; fill: var(--muted); }
 
 .grow-bar {
   transform-box: fill-box;
@@ -1125,7 +1125,7 @@ h1, h2, h3, h4, h5, h6 {
 .share-donut .donut-views { stroke: var(--accent); }
 .share-donut .donut-pdfs { stroke: var(--accent-secondary); }
 .share-donut .donut-big { font-family: var(--font-heading); font-size: 30px; font-weight: 700; fill: var(--foreground); }
-.share-donut .donut-small { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); }
+.share-donut .donut-small { font-family: var(--font-mono); font-size: 10px; fill: var(--muted); }
 
 /* Hatched horizontal bars */
 .hatch-bar {
@@ -1198,4 +1198,42 @@ h1, h2, h3, h4, h5, h6 {
   .notebook-fold[data-expanded="true"] .grow-x {
     animation: bar-grow-x 750ms var(--ease-paper) calc(250ms + var(--i, 0) * 90ms) both;
   }
+}
+
+/* =========================================================
+   Mobile / touch optimisation
+   ========================================================= */
+
+/* Anchor jumps land below the fixed navbar */
+html { scroll-padding-top: 5rem; }
+
+/* Remove grey tap flash; keep a visible pressed state via :active styles instead */
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Phone menu */
+.mobile-menu-link { transition: background-color 120ms ease, color 120ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu { transition: grid-template-rows 320ms var(--ease-paper); }
+  .mobile-menu[data-open="true"] .mobile-menu-link {
+    animation: note-unfold 360ms var(--ease-paper) calc(60ms + var(--i, 0) * 50ms) both;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Background sketches are tiny on phones: keep them as faint texture,
+     and stop their continuous loops so they don't drain battery or distract. */
+  .robotics-motif { opacity: 0.4; }
+  .robotics-motif * { animation: none !important; }
+
+  /* Softer tilts so card edges and shadows don't kiss the screen edge */
+  .wobbly-card { box-shadow: 3px 3px 0 0 var(--shadow-color); }
+  .shadow-sketch-lg { box-shadow: 5px 5px 0 0 var(--shadow-color); }
+
+  /* Torn clippings: shallower tear so text near the bottom isn't clipped */
+  .press-clipping { padding-bottom: 1.6rem; }
+
+  /* Leaders in the book contents get cramped: let titles wrap instead */
+  .book-toc li { flex-wrap: wrap; row-gap: 0; }
+  .book-toc .book-toc-leader { display: none; }
+  .book-toc li > :last-child { margin-left: auto; }
 }
