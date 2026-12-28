@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import WavyDivider from "@/components/WavyDivider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { RoboticsMotif } from "@/components/RoboticsMotifs";
+import { BookShowcase, BookNotes, UDL_URL } from "@/components/BookShowcase";
 
 interface Project {
   id: string;
@@ -74,22 +75,24 @@ const projects: Project[] = [
   {
     id: "analysis-2-book",
     number: "03",
-    category: "Textbook · Co-Author",
-    title: "Analysis II Textbook",
-    hook: "200+ page calculus textbook co-authored with Dr. Zeglaoui. 23+ revision rounds. Pending publication.",
+    category: "Published Textbook · OPU 2026",
+    title: "Analysis II: A Comprehensive Course in Real Analysis",
+    hook: "Officially published by Algeria's University Publications Office (OPU) in December 2026. A 288 page English-language real analysis textbook I co-authored with Dr. Ahmed Zeglaoui, now in the national University Digital Library and covered by the national press.",
     problem:
-      "NHSAST prep students need rigorous, well-structured material for the Analysis II module. The existing professor's notes were dense and hard to study from independently.",
+      "First-year students in Mathematics & Computer Science (MI), Science & Technology (ST), and the preparatory classes of Algeria's higher schools had no rigorous, self-contained English reference for second-semester Real Analysis. Most material was scattered across dense lecture notes that were hard to study from independently, at a time when the Ministry of Higher Education is pushing to strengthen English-language academic publishing.",
     what: [
-      "Co-authored a full calculus textbook with Dr. Zeglaoui covering sequences, series, continuity, differentiability, and integration, complete with proofs, worked examples, and graded exercises",
-      "The book is 200+ pages and went through 23+ revision rounds including mathematical audits, pedagogical consistency reviews, and visual styling passes",
-      "Written entirely in LaTeX with custom styling: flowcharts explaining proof strategies, cheat sheets per chapter, and TikZ diagrams",
-      "Used AI as a tool to help design the LaTeX templates and formatting, not to write the math",
+      "Co-authored with Dr. Ahmed Zeglaoui (Ph.D., USTHB) a 288 page textbook that follows the official national L1 curriculum: Taylor expansions, Riemann integration, integral calculation, differential equations, and functions of several variables",
+      "Added four appendices: improper integrals, functions defined by an integral (including Euler's Gamma and Beta functions), four real examination papers, and 96 pages of complete step-by-step solutions",
+      "Wrote 95 graded exercises across three difficulty levels, each matched one to one with a worked solution, plus a Quick Answers block at the end of every chapter",
+      "Built every chapter on formal definitions, theorems, and rigorous proofs, paired with worked examples, caution boxes, and counterexamples that target the most common analytical mistakes",
+      "Typeset the whole book in LaTeX with eight custom vector figures (tangent planes, saddle points, damped oscillators, the Gamma function) and the Riemann sums / Taylor polynomial cover centerpiece",
+      "Took the manuscript through 23+ revision rounds of mathematical, pedagogical, and visual review to a zero-warning build before the OPU press proof. AI helped with LaTeX templating and formatting, never with the math",
     ],
-    role: "Co-author with Dr. Zeglaoui. Full LaTeX production, styling, and revision management.",
+    role: "Co-author with Dr. Ahmed Zeglaoui. Wrote and structured the content, designed the exercises and solutions, and led the full LaTeX production, figures, and revision process through to the OPU press proof.",
     impact:
-      "Currently pending publication. Used by students during exam preparation.",
-    tech: ["LaTeX", "TikZ", "Pedagogical Design", "Mathematical Auditing"],
-    links: [],
+      "Published by OPU in December 2026 and listed on the national University Digital Library. Officially announced by OPU and by NHSAST (December 22, 2026), and covered by El Khabar, El Janoub El Kabir (Issue 1151, p. 6), and Echorouk Online as part of Algeria's push for English-language academic publishing.",
+    tech: ["LaTeX", "TikZ · Vector Figures", "Pedagogical Design", "Mathematical Auditing", "Academic Publishing"],
+    links: [{ label: "OPU Digital Library", href: UDL_URL }],
   },
   {
     id: "analysis-1-book",
@@ -181,12 +184,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   const isPostIt = project.id === "epsilite";
   const hasTape = project.id === "analysis-2-book";
+  const isBook = project.id === "analysis-2-book";
   const tilts = ["rotate-0.5", "-rotate-0.5", "rotate-0", "-rotate-1", "rotate-1", "-rotate-0.5", "rotate-0.5"];
   const tilt = tilts[index % tilts.length];
 
   return (
     <article
-      className={`relative wobbly-card transition-all duration-150 border-2 border-border ${
+      id={project.id}
+      className={`relative scroll-mt-28 wobbly-card transition-all duration-150 border-2 border-border ${
         isPostIt
           ? "bg-[#fff9c4] text-[#2d2d2d] dark:bg-[#2b3340] dark:text-[#f4f0ea]"
           : "bg-paper-bright text-foreground"
@@ -250,6 +255,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <p className="font-body text-lg sm:text-xl font-bold text-secondary-accent leading-relaxed mb-4">
           {project.hook}
         </p>
+
+        {isBook && <BookShowcase />}
 
         {/* Tech tags */}
         <div className="flex flex-wrap gap-2 mb-5">
@@ -315,6 +322,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               </ul>
             </div>
 
+            {isBook && <BookNotes />}
+
             <div>
               <h4 className="font-heading text-lg text-accent font-bold mb-1">
                 My Role
@@ -343,6 +352,7 @@ export default function Projects() {
       <WavyDivider />
       {/* Background Sketched Motif */}
       <RoboticsMotif kind="signal-grid" className="section-signal-motif" />
+      <RoboticsMotif kind="calculus" className="section-calculus-motif" />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 relative z-10">
         {/* Section Header */}

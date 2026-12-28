@@ -102,6 +102,8 @@ export default function Navbar() {
           )}
         </div>
       </div>
+      {/* Scroll-linked ink line (CSS scroll timeline, no JS) */}
+      <div className="scroll-ink" aria-hidden="true" />
     </header>
   );
 }

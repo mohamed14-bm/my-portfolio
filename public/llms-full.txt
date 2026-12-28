@@ -4,7 +4,7 @@
 
 ## Personal Summary
 
-I'm a second-year preparatory engineering student at NHSAST. I teach Analysis 2 through Epsilite, a volunteer tutoring program I co-manage. I've built web platforms used by hundreds of students, co-authored an Analysis II textbook with Dr. Zeglaoui (200+ pages), authored the solo 219-page Analysis I Companion Book, and competed in robotics.
+I'm a second-year preparatory engineering student at NHSAST. I teach Analysis 2 through Epsilite, a volunteer tutoring program I co-manage. I've built web platforms used by hundreds of students, co-authored *Analysis II: A Comprehensive Course in Real Analysis* with Dr. Ahmed Zeglaoui (288 pages, published by OPU in December 2026), authored the solo 219-page Analysis I Companion Book, and competed in robotics.
 
 Currently, I'm an active member of Team Delta, NHSAST's robotics team preparing for the AST Festival across 7 competition entries, from sumo robots to an all-terrain rover.
 
@@ -53,19 +53,22 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 03. Analysis II Textbook — Co-Author
+### 03. Analysis II: A Comprehensive Course in Real Analysis — Published Textbook (OPU, 2026)
 
-**Problem:** NHSAST prep students need rigorous, well-structured material for Analysis II. The existing professor's notes were dense and hard to study from independently.
+**Publication:** Office des Publications Universitaires (OPU), Algeria · First edition, December 2026 · English · 288 pages · Authors: Mohamed Bennamane and Dr. Ahmed Zeglaoui (NHSAST) · University Digital Library: https://udl.opu.dz/book-details/fztx57wjwu
+
+**Problem:** First-year students in MI, ST, and higher-school preparatory classes had no rigorous, self-contained English reference for second-semester Real Analysis, while the Ministry of Higher Education is pushing to strengthen English-language academic publishing.
 
 **What I built:**
-- Co-authored a full calculus textbook with Dr. Zeglaoui covering sequences, series, continuity, differentiability, and integration
-- 200+ pages, 23+ revision rounds including mathematical audits, pedagogical reviews, and visual styling
-- Written entirely in LaTeX with custom styling: flowcharts for proof strategies, cheat sheets per chapter, TikZ diagrams
-- Used AI as a tool for LaTeX templates and formatting, not to write the math
+- 288-page textbook following the official national L1 curriculum: Taylor Expansions, Integration (Riemann), Integral Calculation, Differential Equations, Functions of Several Variables
+- Appendices: Improper Integrals, Functions Defined by an Integral (Gamma and Beta functions), 4 Exams, and complete step-by-step Solutions (pp. 193–288)
+- 95 graded exercises in three difficulty levels, matched one to one with solutions, plus Quick Answers per chapter
+- Formal definitions, theorems and proofs paired with worked examples, caution boxes, and counterexamples
+- Typeset in LaTeX with eight custom vector figures; 23+ revision rounds to a zero-warning press proof. AI helped with LaTeX templating and formatting, not with the math
 
-**Role:** Co-author with Dr. Zeglaoui. Full LaTeX production, styling, and revision management.
-**Impact:** Pending publication. Used by students during exam preparation.
-**Tech:** LaTeX, TikZ, Pedagogical Design, Mathematical Auditing
+**Role:** Co-author with Dr. Ahmed Zeglaoui. Content, exercises and solutions, full LaTeX production, figures, and revision management.
+**Impact:** Published by OPU (December 2026), announced by OPU and NHSAST (December 22, 2026), and covered by El Khabar, El Janoub El Kabir (December 24, 2026, Issue 1151, p. 6), and Echorouk Online.
+**Tech:** LaTeX, TikZ, Vector Figures, Pedagogical Design, Mathematical Auditing, Academic Publishing
 
 ---
 

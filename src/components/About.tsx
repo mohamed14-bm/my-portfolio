@@ -72,9 +72,12 @@ export default function About() {
               <p>
                 I teach Analysis 2 through{" "}
                 <span className="text-accent font-bold">Epsilite</span>, a volunteer tutoring program
-                I co-manage. I&apos;ve built web platforms used by hundreds of students, co-authored an
-                Analysis II textbook with Dr. Zeglaoui (200+ pages), authored the solo 219 page Analysis I Companion Book, and
-                competed in robotics.
+                I co-manage. I&apos;ve built web platforms used by hundreds of students,{" "}
+                <span className="marker-highlight text-foreground font-bold">
+                  co-authored <em>Analysis II: A Comprehensive Course in Real Analysis</em> with Dr. Ahmed Zeglaoui
+                </span>
+                , a 288 page textbook published by Algeria&apos;s University Publications Office (OPU) in December 2026,
+                authored the solo 219 page Analysis I Companion Book, and competed in robotics.
               </p>
               <p>
                 Currently, I&apos;m an active member of{" "}

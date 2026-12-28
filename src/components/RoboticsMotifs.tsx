@@ -5,7 +5,8 @@ export type RoboticsMotifKind =
   | "team-network"
   | "connector"
   | "mechatronic"
-  | "robot-arm";
+  | "robot-arm"
+  | "calculus";
 
 export function RoboticsMotif({
   kind,
@@ -186,6 +187,47 @@ export function RoboticsMotif({
         />
         <circle cx="140" cy="95" r="3" className="motif-node" />
         <circle cx="260" cy="165" r="3" className="motif-node" />
+      </svg>
+    );
+  }
+
+  if (kind === "calculus") {
+    return (
+      <svg className={frameClass} viewBox="0 0 360 420" aria-hidden="true">
+        {/* Hand-drawn integral sign */}
+        <path
+          d="M 132 40 C 112 22, 92 34, 96 70 C 100 120, 108 190, 100 250 C 96 288, 76 300, 58 282"
+          className="motif-sketch"
+          strokeWidth="3"
+        />
+        <text x="122" y="58" className="fill-current text-[15px] font-mono opacity-50">b</text>
+        <text x="54" y="312" className="fill-current text-[15px] font-mono opacity-50">a</text>
+        <text x="128" y="170" className="fill-current text-[22px] font-mono italic opacity-45">
+          f(x) dx
+        </text>
+        {/* Sigma for Riemann sums */}
+        <path
+          d="M 300 40 C 270 38, 245 41, 222 40 C 238 58, 252 72, 262 84 C 250 98, 236 112, 220 128 C 245 127, 272 130, 302 126"
+          className="motif-sketch"
+        />
+        {/* Little curve with step bars */}
+        <path
+          d="M 150 395 C 185 392, 200 330, 240 318 C 280 306, 300 360, 352 368"
+          className="motif-sketch"
+        />
+        <path
+          d="M 175 396 L 175 372 L 205 372 L 205 340 L 235 340 L 235 322 L 265 322 L 265 330 L 295 330 L 295 352 L 325 352 L 325 396"
+          className="motif-sketch motif-fine"
+          strokeDasharray="4 3"
+        />
+        <path d="M 140 397 C 220 395, 290 398, 356 396" className="motif-sketch motif-fine" />
+        {/* epsilon-delta scribble */}
+        <text x="196" y="230" className="fill-current text-[17px] font-mono italic opacity-40">
+          ∀ε&gt;0, ∃δ&gt;0
+        </text>
+        <path d="M 192 240 C 230 236, 280 243, 318 238" className="motif-sketch motif-fine" />
+        <circle cx="240" cy="318" r="4.5" className="motif-node" />
+        <circle cx="262" cy="84" r="3.5" className="motif-node" />
       </svg>
     );
   }

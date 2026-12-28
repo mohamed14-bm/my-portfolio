@@ -469,6 +469,7 @@ h1, h2, h3, h4, h5, h6 {
   .hero-notes > :nth-child(5) { animation-delay: 280ms; }
   .hero-notes > :nth-child(6) { animation-delay: 350ms; }
   .hero-notes > :nth-child(7) { animation-delay: 420ms; }
+  .hero-notes > :nth-child(8) { animation-delay: 490ms; }
   .hero-notes > .orange-bar {
     transform-origin: left;
     animation-name: marker-draw;
@@ -631,4 +632,285 @@ h1, h2, h3, h4, h5, h6 {
   .pencil-cursor-canvas { display: none; }
   .theme-wash { display: none; }
   .wavy-divider.wavy-pending:not(.wavy-drawn) path { stroke-dashoffset: 0; }
+}
+
+/* =========================================================
+   Published book showcase (Analysis II)
+   ========================================================= */
+
+/* Sketched Riemann / Taylor drawing behind the book */
+.taylor-sketch {
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+}
+.taylor-sketch .taylor-bars rect {
+  fill: color-mix(in srgb, var(--accent-secondary) 9%, transparent);
+  stroke: color-mix(in srgb, var(--accent-secondary) 40%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.taylor-sketch path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.taylor-sketch .taylor-axis {
+  stroke: var(--motif-color);
+  stroke-width: 2;
+}
+.taylor-sketch .taylor-curve {
+  stroke: color-mix(in srgb, var(--foreground) 55%, transparent);
+  stroke-width: 2.6;
+}
+.taylor-sketch .taylor-tangent {
+  stroke: color-mix(in srgb, var(--accent-secondary) 70%, transparent);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.taylor-sketch .taylor-approx {
+  stroke: color-mix(in srgb, var(--accent) 75%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 7 4 2 4;
+}
+.taylor-sketch .taylor-guide {
+  stroke: var(--motif-color);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}
+.taylor-sketch .taylor-point {
+  fill: var(--accent);
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+.taylor-sketch .taylor-label {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+.taylor-sketch .taylor-label-accent {
+  fill: var(--accent);
+}
+
+/* 3D book object */
+.book-3d {
+  perspective: 1100px;
+  outline: none;
+}
+.book-3d-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-16deg) rotateX(3deg) rotateZ(-1deg);
+  transform-origin: 40% 50%;
+  border: 2px solid var(--border);
+  border-radius: 3px 7px 7px 3px;
+  background: #fff;
+  box-shadow: 8px 8px 0 0 var(--shadow-color);
+  transition: transform 600ms var(--ease-paper), box-shadow 600ms var(--ease-paper);
+}
+.book-3d-cover {
+  border-radius: 1px 5px 5px 1px;
+}
+/* Page block peeking out on the fore-edge */
+.book-3d-pages {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  right: -11px;
+  width: 11px;
+  border: 2px solid var(--border);
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(90deg, #fdfbf7 0 2px, #ddd6ca 2px 3px);
+  transform: translateZ(-2px);
+}
+/* Hinge / spine shading */
+.book-3d-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 16px;
+  background: linear-gradient(90deg, rgba(10, 28, 70, 0.55), rgba(255, 255, 255, 0.25) 45%, rgba(0, 0, 0, 0.08) 70%, transparent);
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+/* Glossy sweep on hover */
+.book-3d-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  transition: background-position 1000ms var(--ease-paper);
+}
+.book-3d:is(:hover, :focus-visible) .book-3d-inner {
+  transform: rotateY(-4deg) rotateX(1deg) rotateZ(0deg) translateY(-6px);
+  box-shadow: 12px 12px 0 0 var(--shadow-color);
+}
+.book-3d:is(:hover, :focus-visible) .book-3d-sheen {
+  background-position: -30% 0;
+}
+.book-3d:focus-visible .book-3d-inner {
+  outline: 3px dashed var(--accent);
+  outline-offset: 6px;
+}
+
+/* Rubber stamp */
+.published-stamp {
+  overflow: visible;
+  transform: rotate(-14deg);
+  mix-blend-mode: multiply;
+}
+.dark .published-stamp {
+  mix-blend-mode: normal;
+}
+.published-stamp-ink {
+  stroke: var(--accent);
+  fill: none;
+}
+.published-stamp-text {
+  fill: var(--accent);
+  stroke: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* Table of contents with dotted leaders */
+.book-toc-leader {
+  min-width: 1.5rem;
+  border-bottom: 2px dotted color-mix(in srgb, var(--muted) 55%, transparent);
+  translate: 0 -0.3em;
+}
+.book-toc li + li {
+  border-top: 1px dashed color-mix(in srgb, var(--border) 15%, transparent);
+}
+
+/* Newspaper clippings: torn bottom edge */
+.press-clipping {
+  border-radius: 3px;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 96% 100%, 91% 97%, 85% 100%, 78% 97.5%, 71% 100%, 64% 97%, 57% 100%, 50% 97.5%, 43% 100%, 36% 97%, 29% 100%, 22% 97.5%, 15% 100%, 8% 97%, 3% 100%, 0 97%);
+  padding-bottom: 1.4rem;
+}
+.ar-headline {
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", system-ui, sans-serif;
+}
+
+/* Marker highlight used in prose */
+.marker-highlight {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.3em,
+    color-mix(in srgb, var(--accent) 24%, transparent) 0.3em,
+    color-mix(in srgb, var(--accent) 18%, transparent) calc(100% - 0.3em),
+    transparent calc(100% - 0.3em)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 0.55em;
+  background-position: 0 88%;
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Scroll-linked ink line under the navbar (progressive enhancement) */
+.scroll-ink {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transform-origin: left center;
+  scale: 0 1;
+  pointer-events: none;
+}
+@keyframes ink-progress {
+  to { scale: 1 1; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-ink {
+      animation: ink-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Calculus background motif placement */
+.section-calculus-motif {
+  top: 24%;
+  left: -3%;
+  width: min(26vw, 320px);
+}
+
+@keyframes stamp-press {
+  0% { opacity: 0; scale: 1.9; }
+  55% { opacity: 1; scale: 0.92; }
+  75% { scale: 1.04; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes marker-sweep {
+  from { background-size: 0% 0.55em; }
+  to { background-size: 100% 0.55em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The cover sketch draws itself each time the case notes unfold. */
+  .notebook-fold[data-expanded="false"] .draw-on-reveal [pathLength] {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  .notebook-fold[data-expanded="false"] .draw-on-reveal :is(rect, circle, text, .taylor-fade) {
+    opacity: 0;
+  }
+  .notebook-fold[data-expanded="true"] .draw-on-reveal [pathLength] {
+    stroke-dasharray: 100;
+    animation: stroke-draw 1100ms var(--ease-paper) 350ms both;
+  }
+  .notebook-fold[data-expanded="true"] .draw-on-reveal .taylor-curve { animation-duration: 1500ms; }
+  .notebook-fold[data-expanded="true"] .draw-on-reveal :is(rect, circle, text) {
+    animation: paper-arrive 600ms var(--ease-paper) 800ms both;
+  }
+  .notebook-fold[data-expanded="true"] .draw-on-reveal rect:nth-child(odd) {
+    animation-delay: 900ms;
+  }
+  /* Dashed construction lines fade in after the curve is drawn */
+  .notebook-fold[data-expanded="true"] .draw-on-reveal .taylor-fade {
+    animation: fade-in 700ms ease 1350ms both;
+  }
+  .notebook-fold[data-expanded="true"] .draw-on-reveal .taylor-approx {
+    animation-delay: 1550ms;
+  }
+
+  .scroll-reveal[data-reveal="pending"] .stamp-press {
+    opacity: 0;
+  }
+  .scroll-reveal[data-reveal="visible"] .stamp-press {
+    animation: stamp-press 520ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--reveal-delay) + 750ms) both;
+  }
+
+  .scroll-reveal[data-reveal="pending"] .marker-highlight {
+    background-size: 0% 0.55em;
+  }
+  .scroll-reveal[data-reveal="visible"] .marker-highlight {
+    animation: marker-sweep 700ms var(--ease-paper) calc(var(--reveal-delay) + 450ms) both;
+  }
+
+  .book-stat {
+    transition: translate 200ms var(--ease-paper), rotate 200ms var(--ease-paper);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .book-stat:hover { translate: 0 -3px; rotate: 0deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-3d-inner { transform: rotateY(-10deg); }
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Mail, Send } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpen, Mail, Send } from "lucide-react";
 import { RoboticsMotif } from "@/components/RoboticsMotifs";
 import { SketchButton, SketchBadge, SketchArrow } from "@/components/HandDrawnUI";
 
@@ -45,7 +45,7 @@ export default function Hero() {
       <div className="max-w-5xl mx-auto px-5 sm:px-6 w-full relative z-10">
         <div className="max-w-3xl hero-notes">
           {/* Handwritten Status Badges */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-6">
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
             <SketchBadge variant="accent" rotate={true}>
               <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
               NHSAST &middot; 2nd Year Prep
@@ -56,6 +56,24 @@ export default function Hero() {
             <SketchBadge variant="default">
               Team Delta Robotics
             </SketchBadge>
+          </div>
+
+          {/* Publication news strip */}
+          <div className="mb-7">
+            <Link
+              href="#analysis-2-book"
+              className="group inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 border-2 border-dashed border-border/70 bg-paper-bright/80 font-body text-lg text-foreground hover:border-solid hover:border-border hover:shadow-sketch-sm transition-all duration-150"
+              style={{ borderRadius: "120px 15px 100px 12px / 12px 100px 12px 120px" }}
+            >
+              <SketchBadge variant="secondary" className="text-sm px-2 py-0 -rotate-2">
+                <BookOpen size={14} className="stroke-[2.5]" />
+                New
+              </SketchBadge>
+              <span>
+                <span className="font-bold">Analysis II</span> is out, published by OPU (Dec 2026)
+              </span>
+              <ArrowRight size={16} className="stroke-[2.5] text-accent" />
+            </Link>
           </div>
 
           {/* Sketched Marker Indicator Bar */}
@@ -74,7 +92,7 @@ export default function Hero() {
           <p className="font-body text-xl sm:text-2xl text-muted leading-relaxed mb-8 max-w-2xl">
             I&apos;m an engineering student at NHSAST in Sidi Abdellah, Algiers.
             Most of what I build comes from running into a problem and deciding to fix it, from
-            school information sites and bus tracking platforms to competitive robotics and published calculus textbooks.
+            school information sites and bus tracking platforms to competitive robotics and a nationally published real analysis textbook.
           </p>
 
           {/* Actions with Hand-Drawn Arrow */}
