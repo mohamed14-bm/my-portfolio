@@ -104,7 +104,37 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 05. NHSAST-Info (Bilingual Orientation Platform)
+### 05. AST Festival 2026 (6 Robotics Competitions & Festival Automation)
+
+**Problem:** Competing across six very different senior robotics categories with Team Delta while automating festival opening slides (13 competitions) and 414 participant certificates at ASTCS.
+
+**What I built & competed in:**
+- Competed with Team Delta across 6 verified senior competitions: All-Terrain, Autonomous Sumo, Innovation, Line Follower, Maze Solver, and Rocket League (6 Certificates of Participation)
+- Built Team Delta's 7-page showcase website (https://delta-team-robotics.vercel.app/)
+- Designed interactive HTML/CSS/JS opening-ceremony slides covering 9 senior and 4 junior competitions
+- Built a Python + PyMuPDF + Google Sheets generator producing 414 individual PDF certificates across 220 unique participants
+
+**Role:** Team Delta competitor (6 categories) and ASTCS slides & certificate automation contributor.
+**Tech:** ESP32, SolidWorks, PID Control, Python, PyMuPDF, Google Sheets, HTML/CSS/JS
+
+---
+
+### 06. RoboKO 2026 Autonomous Sumo Robot (IEEE ENP Competition)
+
+**Problem:** IEEE ENP RoboKO 2026 enforces a 900 mm perimeter cap and 1,500 g mass limit across 1.5 kg ring combat and a 30 s split-dohyo block-clearing mini-game. Mounting wide wheels outboard of two 120 mm drill motors exceeds the width budget and blocks a flat lifting wedge.
+
+**What I built:**
+- Beltless coaxial hollow-cup 2WD architecture (248 x 197 x 71 mm, 890 mm perimeter, ~1,454 g): deep-dish Ø70 x 45 mm hollow-cup wheels slide 30 mm over harvested INGCO 12V drill collars, saving 62 mm of width with zero belts
+- 7-part SolidWorks assembly (0 interferences): PETG chassis tub, white/yellow PLA+ 23-degree bi-slope scoop + 90-degree mini-game block-catching visor, and 2-part silicone mold for Shore 20A slick tires
+- KiCad 9.0 4-layer EMI-hardened ESP32-S3 PCB (ROBOKO 2026 V1.0) with solid GND and split power planes, 400 kHz XSHUT I2C ToF bus (3x VL53L1X at -18/0/+18 deg for a 56-degree zero-gap cone, rear VL53L0X, 4x TCRT5000 edge sensors), dual BTS7960 43A motor driver headers, and production Gerbers/BOM/CPL
+- 1 kHz ESP32-S3 C++17 firmware (non-blocking ToF reads for <= 1 ms edge braking, 0.15 s anti-wheelie ramp, hardware Sumo / Mini-Game switch) verified in a 10 kHz 2D Dohyo physics simulator
+
+**Role:** Lead hardware, PCB, and firmware engineer.
+**Tech:** SolidWorks, KiCad (4-Layer PCB), ESP32-S3, C++17, VL53L1X ToF, BTS7960 43A, 3D Printing
+
+---
+
+### 07. NHSAST-Info (Bilingual Orientation Platform)
 
 **Problem:** When I got my bac in 2025 and started looking into NHSAST, I ran into misleading information everywhere. There was no centralized, honest resource about the school.
 
@@ -120,7 +150,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 06. Synexia.Dz (Industry 4.0 Startup, Co-Founder & Head of Marketing)
+### 08. Synexia.Dz (Industry 4.0 Startup, Co-Founder & Head of Marketing)
 
 **Problem:** Synexia builds on-premise AI software (Flutter Synexia Manager app, FastAPI Tenant Server v2.1, local Ollama OCR) to read Algerian invoices without documents leaving the client's premises. It needed a brand, pitch, and client intake.
 
@@ -134,7 +164,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 07. Expand Trips Tracker (Real-Time Bus GPS Telemetry)
+### 09. Expand Trips Tracker (Real-Time Bus GPS Telemetry)
 
 **Problem:** During school trips, parents repeatedly call the accompanying teacher to ask where the bus is.
 
@@ -150,7 +180,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 08. POLYMAZE Maze-Solver Robot (6th Edition, Team EL7INKA)
+### 10. POLYMAZE Maze-Solver Robot (6th Edition, Team EL7INKA)
 
 **Problem:** Autonomous maze-solver competition organized by Vision & Innovation Club (VIC) and El-Maarifa Scientific Association.
 
@@ -165,7 +195,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 09. Analysis I Companion Book (Sole Author, In Review)
+### 11. Analysis I Companion Book (Sole Author, In Review)
 
 **Problem:** First-semester Analysis materials often treat analysis as detached formalism without showing how it governs autonomous systems.
 
@@ -183,8 +213,6 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ## Smaller Builds & Tools
 
-- **Roboko 2026** (In progress): Autonomous sumo robot with SolidWorks chassis, noise-isolated KiCad I2C/ToF PCB, embedded C/C++ firmware, and PETG/PLA+ print profiles.
-- **AST Festival Certificates & Slides** (Delivered): Automated Python + PyMuPDF + Google Sheets generator producing 414 PDF certificates across 220 participants, plus interactive HTML/CSS/JS opening slides covering 9 senior and 4 junior competitions.
 - **Eurix** (MVP, https://eurix.vercel.app): Invite-only real analysis video platform (Next.js, Supabase RLS, 8 tables, 5 API routes, resumable Bunny Stream TUS uploads, HMAC-SHA256 webhooks, PostgreSQL interval-merging completion analytics).
 - **OpenCode Dashboard** (Local tool): AI coding-agent observability app (React, Recharts, Express 21-endpoint REST proxy across 5 views).
 - **Telegram Summary Bot** (Built): Async Python + SQLite (WAL) + Gemini Flash REST bot for owner-restricted `/summary [hours]` digests (449 LOC).

@@ -47,6 +47,7 @@ const roles: Role[] = [
     dates: "Sep 2025 – 2026",
     active: false,
     text: "Designed the slides for AST Birthday, FAST and AST Festival, and built the generator behind the festival's 414 certificates.",
+    href: "#ast-festival",
   },
 ];
 

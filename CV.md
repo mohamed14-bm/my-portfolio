@@ -136,6 +136,14 @@ Autonomous systems and robotics engineering student at the National Higher Schoo
 
 - Authored the PRD and built a $0/month live bus tracker: Telegram Live Location webhook into Upstash Redis, `s-maxage=5` edge caching (<2,500 KV commands/trip), Leaflet parent map, battery-saving polling pause, and 2-hour automatic TTL erasure
 
+### RoboKO 2026 Autonomous Sumo Robot (IEEE ENP Competition)
+
+**SolidWorks, KiCad (4-Layer PCB), ESP32-S3, C++17, VL53L1X ToF, BTS7960 43A, 3D Printing**
+
+- Engineered a beltless coaxial hollow-cup 2WD sumo robot (248 x 197 x 71 mm, 890 mm perimeter <= 900 mm cap, ~1,454 g <= 1.5 kg) for IEEE ENP RoboKO 2026 (1.5 kg Sumo + 30 s split-dohyo mini-game)
+- Designed a 7-part SolidWorks assembly (0 interferences) with deep-dish Ø70 x 45 mm hollow-cup wheels sliding 30 mm over harvested INGCO 12V drill collars, a 23-degree bi-slope front scoop + 90-degree mini-game block catcher, and a 2-part cast Shore 20A silicone tire mold
+- Designed a 4-layer EMI-hardened ESP32-S3 PCB in KiCad 9.0 (ROBOKO 2026 V1.0, solid GND & split power planes, 400 kHz XSHUT ToF bus, dual BTS7960 headers, JLCPCB Gerbers/BOM/CPL) and wrote 1 kHz C++17 firmware verified in a 10 kHz 2D Dohyo physics simulator
+
 ### POLYMAZE Autonomous Maze-Solver Robot (6th Edition, Team EL7INKA)
 
 **ESP32, PID Control, Sensor Integration, C++, SolidWorks, 3D Printing**
@@ -145,7 +153,6 @@ Autonomous systems and robotics engineering student at the National Higher Schoo
 
 ### Additional Builds & Tools
 
-- **Roboko 2026 (In progress):** Autonomous sumo robot with SolidWorks chassis, noise-isolated KiCad I2C/ToF PCB, embedded C/C++ firmware, and PETG/PLA+ print profiles
 - **Eurix (MVP, [eurix.vercel.app](https://eurix.vercel.app)):** Invite-only math video platform (Next.js, Supabase RLS, 8 tables, 5 API routes, resumable Bunny Stream TUS uploads, HMAC-SHA256 webhooks, PostgreSQL interval-merging analytics)
 - **OpenCode Dashboard (Local tool):** AI coding-agent observability app (React, Recharts, Express 21-endpoint REST proxy across 5 views)
 - **Telegram Summary Bot:** Async Python + SQLite (WAL) + Gemini Flash REST bot (449 LOC) for owner-restricted `/summary [hours]` group digests

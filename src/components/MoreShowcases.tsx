@@ -172,9 +172,14 @@ export function DeltaShowcase() {
 
 export function DeltaNotes() {
   return (
-    <div>
+    <div className="space-y-3">
       <NoteHeading>AST Festival 2026: My 6 Competitions</NoteHeading>
-      <ChipList items={["All-terrain", "Autonomous sumo", "Innovation", "Line follower", "Maze solver", "Rocket league"]} tone="post-it" />
+      <ChipList items={["All-Terrain", "Autonomous Sumo", "Innovation", "Line Follower", "Maze Solver", "Rocket League"]} tone="post-it" />
+      <p className="font-body text-base text-muted">
+        <a href="#ast-festival" className="font-bold text-accent wavy-hover">
+          View all 6 AST Festival participation certificates below →
+        </a>
+      </p>
     </div>
   );
 }

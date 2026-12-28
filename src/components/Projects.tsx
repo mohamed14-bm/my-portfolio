@@ -17,6 +17,12 @@ import {
   SynexiaShowcase,
   TripsShowcase,
 } from "@/components/MoreShowcases";
+import {
+  AstFestivalNotes,
+  AstFestivalShowcase,
+  RobokoNotes,
+  RobokoShowcase,
+} from "@/components/CompetitionShowcases";
 import SmallBuilds from "@/components/SmallBuilds";
 
 interface Project {
@@ -38,6 +44,8 @@ const showcases: Record<string, { Top?: ComponentType; Notes?: ComponentType }> 
   epsilite: { Top: EpsiliteShowcase, Notes: EpsiliteNotes },
   "epsilite-agent": { Top: AgentShowcase, Notes: AgentNotes },
   "delta-uav": { Top: DeltaShowcase, Notes: DeltaNotes },
+  "ast-festival": { Top: AstFestivalShowcase, Notes: AstFestivalNotes },
+  "roboko-2026": { Top: RobokoShowcase, Notes: RobokoNotes },
   "nhsast-info": { Top: NhsastInfoShowcase },
   synexia: { Top: SynexiaShowcase },
   "expand-trips": { Top: TripsShowcase },
@@ -132,6 +140,45 @@ const projects: Project[] = [
       "V0 is in progress toward stable flight with hands-off position and altitude hold. The firmware decision, simulation setup, and onboarding material are ready for the members who join next.",
     tech: ["STM32H743", "PX4 · ArduPilot", "ROS 2 · Gazebo", "ESP32-S3", "SolidWorks", "LaTeX"],
     links: [{ label: "Team Site", href: "https://delta-team-robotics.vercel.app/" }],
+  },
+  {
+    id: "ast-festival",
+    category: "Robotics Competitions · Automation",
+    title: "AST Festival 2026",
+    hook: "Competed across 6 senior robotics competitions with Team Delta, designed the opening ceremony slides for 13 competitions, and automated 414 PDF certificates for 220 participants.",
+    problem:
+      "AST Festival brings together robotics teams across senior and junior tracks at NHSAST. On the arena side, Team Delta needed working hardware across six very different categories. On the festival side, manually formatting hundreds of participant certificates and building an opening deck for 13 competitions does not scale by hand.",
+    what: [
+      "Competed with Team Delta across 6 verified senior robotics categories: All-Terrain, Autonomous Sumo, Innovation, Line Follower, Maze Solver, and Rocket League",
+      "Contributed to SolidWorks CAD, mechanical fabrication, embedded microcontroller control, and built the team's 7-page showcase website for festival visitors and sponsors",
+      "Designed interactive HTML/CSS/JS opening-ceremony presentation slides covering all 9 senior and 4 junior competitions (with 3D perspective transitions and custom SVGs)",
+      "Built an automated Python + PyMuPDF + Google Sheets certificate generator that produced 414 individual PDF participation certificates across 220 unique participants",
+    ],
+    role: "Competitor with Team Delta across 6 senior categories, and slides + certificate automation contributor at ASTCS.",
+    impact:
+      "Awarded 6 verified Certificates of Participation (clickable above to view all 6), delivered the festival opening slides, and cut certificate production for 220 participants down to a reproducible script.",
+    tech: ["ESP32", "SolidWorks", "PID Control", "Python · PyMuPDF", "Google Sheets", "HTML/CSS/JS"],
+    links: [{ label: "Team Site", href: "https://delta-team-robotics.vercel.app/" }],
+  },
+  {
+    id: "roboko-2026",
+    category: "IEEE ENP Sumo Competition · CAD & PCB",
+    title: "RoboKO 2026 Autonomous Sumo Robot",
+    hook: "Beltless coaxial hollow-cup 2WD sumo robot engineered for IEEE ENP RoboKO 2026 (1.5 kg Sumo + 30 s split-dohyo mini-game), complete with SolidWorks CAD, a 4-layer KiCad PCB, 1 kHz firmware, and a 10 kHz arena simulator.",
+    problem:
+      "RoboKO enforces a strict 900 mm perimeter cap and 1,500 g mass limit while requiring both 1.5 kg ring combat and a 30-second block-clearing mini-game. Mounting wide wheels outboard of two 120 mm cordless drill motors blows past the width budget and leaves no room for a flat lifting wedge.",
+    what: [
+      "Invented Option 1 (248 × 197 × 71 mm, 890 mm perimeter): deep-dish Ø70 × 45 mm hollow-cup wheels slide 30 mm back over harvested INGCO 12V drill collars, saving 62 mm of width with zero belts or extra gears",
+      "Modeled a 7-part SolidWorks assembly (0 interferences): PETG chassis tub, white/yellow PLA+ 23° bi-slope front scoop with a 90° mini-game block-catching visor, motor clamps, and a 2-part mold for cast Shore 20A silicone slicks",
+      "Designed ROBOKO 2026 V1.0 in KiCad 9.0: a 4-layer EMI-hardened ESP32-S3 PCB with solid ground and split power planes, 400 kHz XSHUT I²C bus, dual BTS7960 43A motor driver headers, hardware 5 s start button, and JLCPCB Gerbers/BOM/CPL",
+      "Engineered a 56° zero-gap forward sensor cone (3× VL53L1X at −18°, 0°, +18° plus rear VL53L0X and 4× TCRT5000 floor edge sensors) so 50 mm mini-game blocks never hide in a blind spot",
+      "Wrote 1 kHz ESP32-S3 C++17 firmware (non-blocking ToF polling for ≤ 1 ms edge braking, 0.15 s anti-wheelie slew ramp, hardware Sumo / Mini-Game switch) validated in a 10 kHz 2D Dohyo physics simulator",
+    ],
+    role: "Lead hardware, PCB, and firmware engineer. Built the full CAD assembly, 4-layer KiCad PCB, firmware, and 2D physics simulator.",
+    impact:
+      "Production-ready mechanical, electrical, and firmware package under every competition rule (890 mm ≤ 900 mm perimeter, ~1,454 g ≤ 1,500 g mass, ~25 N solo push up to ~40 N loaded).",
+    tech: ["SolidWorks", "KiCad (4-Layer PCB)", "ESP32-S3", "C++17", "VL53L1X ToF", "BTS7960 43A", "3D Printing"],
+    links: [],
   },
   {
     id: "nhsast-info",

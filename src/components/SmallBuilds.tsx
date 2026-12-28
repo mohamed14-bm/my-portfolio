@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { ArrowUpRight, Award, CircuitBoard, LayoutDashboard, Library, MessageSquareText, Video } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, Library, MessageSquareText, Video } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 interface Build {
@@ -14,21 +14,6 @@ interface Build {
 }
 
 const builds: Build[] = [
-  {
-    icon: CircuitBoard,
-    title: "Roboko 2026",
-    status: "In progress",
-    text: "Autonomous sumo robot: SolidWorks chassis, a KiCad PCB that isolates the I2C time-of-flight sensors from motor noise, embedded C/C++ firmware, and tuned PETG/PLA+ print profiles.",
-    tags: ["SolidWorks", "KiCad", "Embedded C", "3D Printing"],
-  },
-  {
-    icon: Award,
-    title: "AST Festival certificates & slides",
-    status: "Delivered",
-    text: "Generated every festival certificate from a Google Sheet, and built the interactive opening deck covering 9 senior and 4 junior competitions.",
-    stat: "414 certificates · 220 participants",
-    tags: ["Python", "PyMuPDF", "Google Sheets", "HTML/CSS/JS"],
-  },
   {
     icon: Video,
     title: "Eurix",
@@ -78,7 +63,7 @@ export default function SmallBuilds() {
         </div>
       </ScrollReveal>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {builds.map((b, i) => {
           const Icon = b.icon;
           return (

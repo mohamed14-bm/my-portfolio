@@ -94,8 +94,12 @@ export default function About() {
               <p>
                 In robotics, I&apos;m the{" "}
                 <span className="text-secondary-accent font-bold">Flight Department Manager of DELTA UAV</span> (Team
-                Delta), preparing for the IMechE UAS Challenge 2028, and the test pilot of our first quadcopter. At AST
-                Festival I competed in 6 competitions, from autonomous sumo to rocket league.
+                Delta), preparing for the IMechE UAS Challenge 2028, and the test pilot of our first quadcopter. I
+                competed in 6 categories at{" "}
+                <a href="#ast-festival" className="text-foreground font-bold wavy-hover">AST Festival</a>, designed an
+                autonomous sumo robot with a custom 4-layer PCB for{" "}
+                <a href="#roboko-2026" className="text-foreground font-bold wavy-hover">RoboKO 2026</a>, and qualified
+                for Phase 2 at POLYMAZE.
               </p>
               <p>
                 I&apos;m also co-founder and Head of Marketing at{" "}

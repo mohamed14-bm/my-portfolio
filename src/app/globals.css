@@ -315,6 +315,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   z-index: 0;
   display: block;
+  overflow: visible;
   pointer-events: none;
   user-select: none;
   color: var(--motif-color);
@@ -409,8 +410,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .home-arm-motif {
   bottom: 1%;
-  left: -2%;
-  width: min(33vw, 410px);
+  left: 0%;
+  width: min(31vw, 385px);
 }
 .section-signal-motif {
   top: 2%;
@@ -419,8 +420,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .section-connector-motif {
   bottom: -1%;
-  left: -1%;
-  width: min(32vw, 390px);
+  left: 0%;
+  width: min(31vw, 375px);
 }
 .section-network-motif {
   top: 1%;
@@ -428,9 +429,9 @@ h1, h2, h3, h4, h5, h6 {
   width: min(32vw, 395px);
 }
 .section-lidar-motif {
-  bottom: 2%;
+  bottom: 1%;
   right: 0%;
-  width: min(32vw, 390px);
+  width: min(31vw, 385px);
 }
 .section-rf-motif {
   top: 18%;
@@ -591,20 +592,77 @@ h1, h2, h3, h4, h5, h6 {
 @keyframes rotor-dash-ccw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 48; } }
 @keyframes prop-spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes prop-spin-ccw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
-@keyframes hex-flight {
-  0% { transform: translateY(7px) rotate(-2.2deg); }
-  50% { transform: translateY(-3px) rotate(1deg); }
-  100% { transform: translateY(-11px) rotate(2.2deg); }
+@keyframes quad-patrol-loop {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  18% { transform: translate(-24px, -28px) rotate(-18deg) scale(1.04); }
+  38% { transform: translate(16px, -36px) rotate(14deg) scale(1.06); }
+  56% { transform: translate(32px, 4px) rotate(24deg) scale(0.97); }
+  74% { transform: translate(6px, 24px) rotate(-8deg) scale(0.95); }
+  88% { transform: translate(-24px, 10px) rotate(-20deg) scale(1); }
 }
-@keyframes quad-flight {
-  0% { transform: translate(-4px, 6px) rotate(-2.5deg); }
-  50% { transform: translate(3px, -3px) rotate(1.2deg); }
-  100% { transform: translate(-2px, -9px) rotate(2.5deg); }
+@keyframes vtol-loiter-loop {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  20% { transform: translate(-12px, -28px) rotate(-9deg) scale(1.05); }
+  42% { transform: translate(24px, -32px) rotate(18deg) scale(1.07); }
+  64% { transform: translate(28px, 14px) rotate(24deg) scale(0.96); }
+  84% { transform: translate(-14px, 20px) rotate(-14deg) scale(0.95); }
 }
-@keyframes vtol-flight {
-  0% { transform: translate(-3px, 5px) rotate(-1.8deg); }
-  50% { transform: translate(4px, -2px) rotate(0.9deg); }
-  100% { transform: translate(1px, -8px) rotate(2deg); }
+@keyframes hex-survey-flight {
+  0%, 100% { transform: translate(0px, 12px) rotate(0deg); }
+  18% { transform: translate(-4px, -26px) rotate(-3.5deg); }
+  40% { transform: translate(34px, -22px) rotate(10deg); }
+  56% { transform: translate(22px, -8px) rotate(-8deg); }
+  76% { transform: translate(-28px, -20px) rotate(-11deg); }
+  90% { transform: translate(-6px, 4px) rotate(4deg); }
+}
+@keyframes micro-drone-loop {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  25% { transform: translate(-22px, -16px) rotate(-14deg) scale(1.05); }
+  50% { transform: translate(4px, -22px) rotate(12deg) scale(1.06); }
+  75% { transform: translate(24px, 12px) rotate(16deg) scale(0.95); }
+}
+@keyframes rover-drive-cycle {
+  0%, 100% { transform: translate(-22px, 2px) rotate(-1.5deg); }
+  22% { transform: translate(4px, -6px) rotate(-4.5deg); }
+  45%, 56% { transform: translate(34px, -1px) rotate(2.5deg); }
+  78% { transform: translate(6px, -6px) rotate(-3deg); }
+  94% { transform: translate(-22px, 2px) rotate(-1.5deg); }
+}
+@keyframes rover-wheel-roll {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 56% { transform: rotate(260deg); }
+  94% { transform: rotate(0deg); }
+}
+@keyframes rover-head-scan {
+  0%, 100% { transform: rotate(-11deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes dog-patrol-cycle {
+  0%, 100% { transform: translateX(-24px); }
+  42%, 54% { transform: translateX(22px); }
+  92% { transform: translateX(-24px); }
+}
+@keyframes arm-shoulder-cycle {
+  0%, 100% { transform: rotate(0deg); }
+  24%, 42% { transform: rotate(14deg); }
+  68%, 84% { transform: rotate(-11deg); }
+}
+@keyframes arm-elbow-cycle {
+  0%, 100% { transform: rotate(0deg); }
+  24%, 42% { transform: rotate(-18deg); }
+  68%, 84% { transform: rotate(16deg); }
+}
+@keyframes gripper-jaw-top-cycle {
+  0%, 26% { transform: rotate(-5deg); }
+  32%, 72% { transform: rotate(4deg); }
+  78%, 95% { transform: rotate(-6deg); }
+  100% { transform: rotate(-5deg); }
+}
+@keyframes gripper-jaw-bot-cycle {
+  0%, 26% { transform: rotate(5deg); }
+  32%, 72% { transform: rotate(-4deg); }
+  78%, 95% { transform: rotate(6deg); }
+  100% { transform: rotate(5deg); }
 }
 @keyframes downwash-expand {
   0% { transform: scale(0.55); opacity: 0.88; }
@@ -657,14 +715,18 @@ h1, h2, h3, h4, h5, h6 {
   .robotics-motif .motif-prop-fast-ccw { transform-origin: 0px 0px; animation: prop-spin-ccw 0.48s linear infinite; }
   .robotics-motif .motif-prop-spin-cw { transform-origin: 0px 0px; animation: prop-spin-cw 2.2s linear infinite; }
   .robotics-motif .motif-prop-spin-ccw { transform-origin: 0px 0px; animation: prop-spin-ccw 2.2s linear infinite; }
-  .robotics-motif .motif-quad-airframe { transform-origin: 240px 190px; animation: quad-flight 2.6s ease-in-out infinite alternate; }
-  .robotics-motif .motif-vtol-airframe { transform-origin: 240px 180px; animation: vtol-flight 3.0s ease-in-out infinite alternate; }
-  .robotics-motif .motif-hex-airframe { transform-origin: 250px 160px; animation: hex-flight 2.4s ease-in-out infinite alternate; }
+  .robotics-motif .motif-quad-airframe { transform-origin: 240px 190px; animation: quad-patrol-loop 14s ease-in-out infinite; }
+  .robotics-motif .motif-vtol-airframe { transform-origin: 240px 180px; animation: vtol-loiter-loop 16s ease-in-out infinite; }
+  .robotics-motif .motif-hex-airframe { transform-origin: 250px 160px; animation: hex-survey-flight 12s ease-in-out infinite; }
+  .robotics-motif .motif-micro-drone { transform-origin: 366px 82px; animation: micro-drone-loop 9s ease-in-out infinite; }
+  .robotics-motif .motif-rover-vehicle { transform-origin: 248px 230px; animation: rover-drive-cycle 14s ease-in-out infinite; }
+  .robotics-motif .motif-rover-head { transform-origin: 0px 0px; animation: rover-head-scan 4.4s ease-in-out infinite; }
   .robotics-motif .motif-downwash-ring-1 { transform-origin: 0px 0px; animation: downwash-expand 1.6s ease-out infinite; }
   .robotics-motif .motif-downwash-ring-2 { transform-origin: 0px 0px; animation: downwash-expand 1.6s 0.8s ease-out infinite; }
   .robotics-motif .motif-downwash-stream { animation: stream-flow 0.65s linear infinite; }
   .robotics-motif .motif-bus-flow { animation: stream-flow 1.2s linear infinite; }
   .robotics-motif .motif-downwash-pulse { animation: lidar-wave 1.1s ease-in-out infinite; }
+  .robotics-motif .motif-dog-patrol { animation: dog-patrol-cycle 12s ease-in-out infinite; }
   .robotics-motif .motif-dog-chassis { transform-origin: 240px 145px; animation: dog-bounce 0.62s ease-in-out infinite alternate; }
   .robotics-motif .motif-dog-leg-a { transform-origin: 0px 0px; animation: dog-hip-walk 1.24s linear infinite; }
   .robotics-motif .motif-dog-knee-a { transform-origin: 0px 0px; animation: dog-knee-walk 1.24s linear infinite; }
@@ -676,9 +738,12 @@ h1, h2, h3, h4, h5, h6 {
   .robotics-motif .motif-scan { animation: scan-pulse 2.8s ease-in-out infinite alternate; }
   .robotics-motif .motif-lidar-wave-1 { animation: lidar-wave 2.2s ease-in-out infinite; }
   .robotics-motif .motif-lidar-wave-2 { animation: lidar-wave 2.2s 0.7s ease-in-out infinite; }
-  .robotics-motif .motif-arm-forearm { transform-origin: 218px 124px; animation: arm-calibrate 4.6s ease-in-out infinite alternate; }
+  .robotics-motif .motif-arm-shoulder { transform-origin: 126px 252px; animation: arm-shoulder-cycle 8s ease-in-out infinite; }
+  .robotics-motif .motif-arm-forearm { transform-origin: 218px 124px; animation: arm-elbow-cycle 8s ease-in-out infinite; }
+  .robotics-motif .motif-gripper-jaw-top { transform-origin: 382px 160px; animation: gripper-jaw-top-cycle 8s ease-in-out infinite; }
+  .robotics-motif .motif-gripper-jaw-bot { transform-origin: 378px 172px; animation: gripper-jaw-bot-cycle 8s ease-in-out infinite; }
   .robotics-motif .motif-reticle-pulse { transform-origin: 0px 0px; animation: reticle-lock 3.2s ease-in-out infinite alternate; }
-  .robotics-motif .motif-wheel-spin { transform-origin: 0px 0px; animation: wheel-index 7s ease-in-out infinite alternate; }
+  .robotics-motif .motif-wheel-spin { transform-origin: 0px 0px; animation: rover-wheel-roll 14s ease-in-out infinite; }
   .hero-surface .robotics-motif {
     translate: var(--sketch-x, 0px) var(--sketch-y, 0px);
     transition: translate 350ms ease-out, color 300ms ease;
@@ -1401,4 +1466,102 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 @media (max-width: 639px) {
   /* Keep stepped flight layers flush on narrow phone screens */
   .flight-layer { margin-inline-start: 0 !important; }
+}
+
+/* =========================================================
+   AST Festival certificate stack & RoboKO sensor blueprint
+   ========================================================= */
+
+.cert-stack-sheet {
+  position: absolute;
+  inset: 0 0 2.1rem 0;
+  border: 2px solid var(--border);
+  background: var(--paper-bright);
+  border-radius: 6px;
+  transition: transform 280ms var(--ease-paper);
+  pointer-events: none;
+}
+.cert-stack-sheet-1 {
+  transform: rotate(-3.5deg) translate(-4px, 4px);
+  background: var(--post-it);
+}
+.cert-stack-sheet-2 {
+  transform: rotate(3.2deg) translate(5px, 7px);
+  background: var(--paper-wash);
+}
+.cert-stack-front {
+  border-radius: 6px;
+  transition: transform 280ms var(--ease-paper), box-shadow 280ms var(--ease-paper);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .cert-stack:hover .cert-stack-front {
+    transform: translateY(-4px) rotate(-0.8deg);
+    box-shadow: 7px 7px 0 0 var(--shadow-color);
+  }
+  .cert-stack:hover .cert-stack-sheet-1 {
+    transform: rotate(-6deg) translate(-9px, 5px);
+  }
+  .cert-stack:hover .cert-stack-sheet-2 {
+    transform: rotate(6deg) translate(10px, 8px);
+  }
+}
+
+/* RoboKO top-down sensor schematic */
+.roboko-diagram { overflow: visible; }
+.roboko-diagram .robo-cone-center {
+  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 65%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.roboko-diagram .robo-cone-side {
+  fill: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+  stroke: color-mix(in srgb, var(--accent-secondary) 55%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.roboko-diagram .robo-scoop {
+  fill: color-mix(in srgb, var(--post-it) 85%, transparent);
+  stroke: var(--border);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.roboko-diagram .robo-body {
+  fill: var(--paper);
+  stroke: var(--border);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.roboko-diagram .robo-wheel {
+  fill: color-mix(in srgb, var(--accent-secondary) 75%, transparent);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.roboko-diagram .robo-axle {
+  stroke: var(--border);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+  opacity: 0.7;
+}
+.roboko-diagram .robo-tof {
+  fill: var(--accent);
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+.roboko-diagram .robo-ir {
+  fill: var(--accent-secondary);
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+.roboko-diagram .robo-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+.roboko-diagram .robo-label-accent {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--accent);
 }
