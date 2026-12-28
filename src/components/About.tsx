@@ -10,7 +10,7 @@ const skillGroups = [
   },
   {
     label: "AI & Automation",
-    skills: ["Agents Fine Tuning", "AI Assisted Development", "n8n Workflows"],
+    skills: ["Agentic Pipelines", "Context Engineering", "Agents Fine Tuning", "AI Assisted Development", "n8n Workflows"],
   },
   {
     label: "Programming",
@@ -43,9 +43,9 @@ export default function About() {
   return (
     <section id="about" className="relative py-24 robotics-surface border-t-2 border-dashed border-border/70">
       <WavyDivider />
-      {/* Background Sketched Motifs */}
-      <RoboticsMotif kind="team-network" className="section-network-motif" />
-      <RoboticsMotif kind="connector" className="section-connector-motif" />
+      {/* Background Technical Blueprint Motifs */}
+      <RoboticsMotif kind="rover" className="section-network-motif" />
+      <RoboticsMotif kind="robot-arm" className="section-connector-motif" />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 relative z-10">
         {/* Section Header */}
@@ -72,7 +72,11 @@ export default function About() {
               <p>
                 I teach Analysis 2 through{" "}
                 <span className="text-accent font-bold">Epsilite</span>, a volunteer tutoring program
-                I co-manage. I&apos;ve built web platforms used by hundreds of students,{" "}
+                I co-manage. I built the{" "}
+                <span className="text-foreground font-bold">Epsilite platform</span>, which has logged
+                18,000+ document views since July 2026, and engineered the{" "}
+                <span className="text-secondary-accent font-bold">Epsilite Agent</span>, the AI pipeline
+                behind two thirds of its library. I also{" "}
                 <span className="marker-highlight text-foreground font-bold">
                   co-authored <em>Analysis II: A Comprehensive Course in Real Analysis</em> with Dr. Ahmed Zeglaoui
                 </span>

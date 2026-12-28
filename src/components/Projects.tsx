@@ -7,10 +7,10 @@ import WavyDivider from "@/components/WavyDivider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { RoboticsMotif } from "@/components/RoboticsMotifs";
 import { BookShowcase, BookNotes, UDL_URL } from "@/components/BookShowcase";
+import { EpsiliteShowcase, EpsiliteNotes, AgentShowcase, AgentNotes } from "@/components/EpsiliteShowcase";
 
 interface Project {
   id: string;
-  number: string;
   category: string;
   title: string;
   hook: string;
@@ -25,7 +25,6 @@ interface Project {
 const projects: Project[] = [
   {
     id: "nhsast-info",
-    number: "01",
     category: "Web Platform · Arabic i18n",
     title: "NHSAST-Info",
     hook: "1,500+ visitors during specialty-choosing period. Multiple incoming students cited this site as the primary reason they chose the school.",
@@ -50,31 +49,52 @@ const projects: Project[] = [
   },
   {
     id: "epsilite",
-    number: "02",
-    category: "Academic Platform & LaTeX",
+    category: "Academic Platform · Peer Tutoring",
     title: "Epsilite",
-    hook: "Main exam prep resource for NHSAST students. Reached 1,300+ visits during the catch up exams period, with study sessions reaching 35+ attendees.",
+    hook: "The main study platform for NHSAST prep students: 18,273 document views since July 2026, 2,903 unique visitors in the last 30 days, and a record day of 1,255 views from 191 students.",
     problem:
-      "NHSAST runs a 2-year general prep cycle followed by 3 years of specialization. The first two years pack in a lot of modules, and students struggle. There was no organized peer-to-peer academic support.",
+      "NHSAST runs a 2-year general prep cycle followed by 3 years of specialization. The first two years pack in a lot of modules, and students struggle. There was no organized peer-to-peer academic support, and no single place to find good revision material.",
     what: [
       "Co-founded a volunteer tutoring program where students who master a topic create exercise sets, re-explain hard parts, and produce summaries, cheat sheets, and exams at defined difficulty levels",
       "Taught Analysis 2 (calculus) alongside two other teachers, and managed the first-year side of the program",
-      "Created exercise sets, exams, midterms, summaries, and cheat sheets in LaTeX",
+      "Built the Epsilite web platform: 335 downloadable files across 31 modules and 4 semesters, with paired correction PDFs, in-page quick view, and downloads",
+      "Built the admin side for 18 teacher-admins: publishing, an activity log, student resource reports, and a list of low-traffic documents that need attention",
+      "Built the analytics from scratch: every document view is logged and split by action (open, correction, download, quick view), plus a live presence tracker and a semester average calculator",
       "Built markdown-to-LaTeX templates so other teachers could style their materials without learning LaTeX, enabling them to produce resources across several modules",
-      "Built the Epsilite web platform: teachers are admins who publish resources, students browse everything in one place, with per-document view tracking",
+      "Became the largest content contributor: 215 of the 327 live PDFs, produced with the Epsilite Agent (next project)",
     ],
-    role: "Co-founded and managed. Taught calculus. Built the entire platform and the LaTeX template system.",
+    role: "Co-founded and managed the program, taught calculus, and built the entire platform, analytics, and LaTeX template system. Largest content contributor.",
     impact:
-      "Main resource during exam periods. Reached over 1,300 visits during the catch up exams period, with 35+ students per study session. Planning expansion to other higher schools in Sidi Abdellah.",
-    tech: ["Next.js", "Tailwind CSS", "LaTeX", "Vercel", "Analytics"],
+      "18,273 document views between July 1 and December 28, 2026, with a 6.1× jump in November once full Semester 3 coverage went live. 14,895 pageviews from 2,903 unique visitors in the last 30 days, and up to 47 students online at once. Study sessions reach 35+ attendees, and expansion to other higher schools in Sidi Abdellah is planned.",
+    tech: ["Next.js", "Supabase", "Tailwind CSS", "LaTeX", "Vercel Analytics"],
     links: [
       { label: "Live Site", href: "https://epsilite.vercel.app" },
       { label: "GitHub", href: "https://github.com/mohamed14-bm" },
     ],
   },
   {
+    id: "epsilite-agent",
+    category: "AI Agents · Content Automation",
+    title: "Epsilite Agent & ICM Agent",
+    hook: "The AI content pipeline behind Epsilite. 215 of the platform's 327 live PDFs (65.7%) came out of it, and they account for 68.3% of all document views.",
+    problem:
+      "A volunteer team cannot cover a full semester by hand. Semester 3 alone has 9 modules, and each one needs summaries, exercise sets, corrections, cheat sheets, and mock exams. Quality could not slip either, because students revise for real exams from these documents.",
+    what: [
+      "Engineered the Epsilite Agent, a closed-loop pipeline that pulls course material from Google Classroom, drafts summaries, exercise sets, exams, corrections, and cheat sheets in LaTeX, compiles them, and publishes them to the platform",
+      "Built a second engine, the Epsilite ICM Agent, on a staged, folder-based architecture: each stage stays under 8k tokens and has to pass on-disk check gates before the next one runs",
+      "Benchmarked the two engines head to head over 63 verified runs (41 production, 22 benchmark and refinement), then routed each document type to the engine that scores best, or chained them",
+      "Kept a human in the loop: every publish, edit, or deletion reaches me as an exact diff on Telegram and only goes live after I approve it",
+      "Built in respect for other contributors: teacher-authored sets are restyled only, never rewritten, and other admins' live resources are left untouched",
+      "Covered all 9 Semester 3 modules: 270 PDFs, 2,114 pages, and 211,946 lines of LaTeX, with a 54-PDF mock final exam suite staged for release",
+    ],
+    role: "Solo. Designed the architecture, prompts, templates, QA gates, and publishing pipeline, and I review every document before it is released.",
+    impact:
+      "332 unique PDFs, 2,673 pages, and 259,507 lines of LaTeX produced (deduplicated). Its November rollout drove the 6.1× jump in monthly views, and 10 of the 15 most-viewed resources on Epsilite are mine.",
+    tech: ["AI Agents", "Context Engineering", "LaTeX", "Python", "Supabase", "Telegram Bot API"],
+    links: [{ label: "See the output", href: "https://epsilite.vercel.app" }],
+  },
+  {
     id: "analysis-2-book",
-    number: "03",
     category: "Published Textbook · OPU 2026",
     title: "Analysis II: A Comprehensive Course in Real Analysis",
     hook: "Officially published by Algeria's University Publications Office (OPU) in December 2026. A 288 page English-language real analysis textbook I co-authored with Dr. Ahmed Zeglaoui, now in the national University Digital Library and covered by the national press.",
@@ -96,7 +116,6 @@ const projects: Project[] = [
   },
   {
     id: "analysis-1-book",
-    number: "04",
     category: "Textbook · Sole Author",
     title: "Analysis I Companion Book",
     hook: "219 page real analysis textbook authored solo for NHSAST prep students. Blends rigorous theory, autonomous systems engineering models, and three tier problem sets.",
@@ -117,7 +136,6 @@ const projects: Project[] = [
   },
   {
     id: "polymaze",
-    number: "05",
     category: "Robotics Competition · CAD",
     title: "POLYMAZE Robot",
     hook: "ESP32 burned out 2 hours before deadline. Rebuilt on a breadboard and still qualified.",
@@ -139,7 +157,6 @@ const projects: Project[] = [
   },
   {
     id: "delta-team",
-    number: "06",
     category: "Competitive Robotics Team",
     title: "Team Delta: AST Festival",
     hook: "7 robot entries for the AST Festival: dog robot, sumo, rocket league, all-terrain, and more.",
@@ -158,7 +175,6 @@ const projects: Project[] = [
   },
   {
     id: "expand-trips",
-    number: "07",
     category: "Telemetry & Live Tracking",
     title: "Expand Trips Tracker",
     hook: "Real-time school bus tracking for parents. Teacher broadcasts location via Telegram, parents watch on a map.",
@@ -185,6 +201,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const isPostIt = project.id === "epsilite";
   const hasTape = project.id === "analysis-2-book";
   const isBook = project.id === "analysis-2-book";
+  const isEpsilite = project.id === "epsilite";
+  const isAgent = project.id === "epsilite-agent";
+  const number = String(index + 1).padStart(2, "0");
   const tilts = ["rotate-0.5", "-rotate-0.5", "rotate-0", "-rotate-1", "rotate-1", "-rotate-0.5", "rotate-0.5"];
   const tilt = tilts[index % tilts.length];
 
@@ -215,7 +234,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 borderRadius: "120px 15px 100px 12px / 12px 100px 12px 120px",
               }}
             >
-              {project.number}
+              {number}
             </span>
             <span
               className="px-3 py-0.5 border-2 border-border bg-paper text-foreground font-body text-base font-bold shadow-sketch-sm"
@@ -257,6 +276,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </p>
 
         {isBook && <BookShowcase />}
+        {isEpsilite && <EpsiliteShowcase />}
+        {isAgent && <AgentShowcase />}
 
         {/* Tech tags */}
         <div className="flex flex-wrap gap-2 mb-5">
@@ -323,6 +344,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
 
             {isBook && <BookNotes />}
+            {isEpsilite && <EpsiliteNotes />}
+            {isAgent && <AgentNotes />}
 
             <div>
               <h4 className="font-heading text-lg text-accent font-bold mb-1">
@@ -350,9 +373,10 @@ export default function Projects() {
   return (
     <section id="projects" className="relative py-24 robotics-surface border-t-2 border-dashed border-border/70">
       <WavyDivider />
-      {/* Background Sketched Motif */}
-      <RoboticsMotif kind="signal-grid" className="section-signal-motif" />
+      {/* Background Technical Blueprint Motifs */}
+      <RoboticsMotif kind="hexacopter-uav" className="section-signal-motif" />
       <RoboticsMotif kind="calculus" className="section-calculus-motif" />
+      <RoboticsMotif kind="quadruped-robot" className="section-lidar-motif" />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 relative z-10">
         {/* Section Header */}

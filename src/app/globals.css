@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&family=JetBrains+Mono:wght@500;700&display=swap');
 @import "tailwindcss";
 
+/* `dark:` utilities follow the site's theme toggle (.dark on <html>), not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* Hand-Drawn Design System - Light Mode (Warm Paper) */
   --paper: #fdfbf7;
@@ -17,7 +20,7 @@
   --accent: #ff4d4d;
   --accent-secondary: #2d5da1;
   --shadow-color: #2d2d2d;
-  --motif-color: rgba(45, 45, 45, 0.22);
+  --motif-color: rgba(45, 45, 45, 0.36);
 
   /* Irregular Wobbly Radii Tokens */
   --radius-wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
@@ -47,7 +50,7 @@
   --accent: #ff6b6b;
   --accent-secondary: #60a5fa;
   --shadow-color: #0b0d10;
-  --motif-color: rgba(244, 240, 234, 0.2);
+  --motif-color: rgba(244, 240, 234, 0.34);
 }
 
 @theme inline {
@@ -318,57 +321,127 @@ h1, h2, h3, h4, h5, h6 {
   transition: color 0.3s ease;
 }
 
+.robotics-motif .motif-line,
 .robotics-motif .motif-sketch {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.robotics-motif .motif-core {
+  fill: rgba(45, 45, 45, 0.048);
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dark .robotics-motif .motif-core {
+  fill: rgba(96, 165, 250, 0.065);
+}
+
+.robotics-motif .motif-detail {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.95;
+  opacity: 0.68;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .robotics-motif .motif-fine {
-  opacity: 0.6;
-  stroke-width: 1.2;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.78;
+  opacity: 0.45;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
 }
 
-.robotics-motif .motif-fill {
-  fill: currentColor;
-  opacity: 0.1;
+.robotics-motif .motif-accent {
+  fill: none;
+  stroke: var(--accent-secondary);
+  stroke-width: 1.1;
+  opacity: 0.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dark .robotics-motif .motif-accent {
+  opacity: 0.68;
+}
+
+.robotics-motif .motif-scan {
+  fill: rgba(45, 93, 161, 0.065);
+  stroke: none;
+}
+
+.dark .robotics-motif .motif-scan {
+  fill: rgba(96, 165, 250, 0.09);
 }
 
 .robotics-motif .motif-node {
   fill: var(--accent);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robotics-motif .motif-label {
+  fill: currentColor;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  opacity: 0.72;
+  letter-spacing: 0.06em;
 }
 
 .home-controller-motif {
-  top: 4%;
-  right: -1%;
-  width: min(34vw, 400px);
+  top: 11%;
+  right: 1%;
+  width: min(32vw, 395px);
 }
 .home-trace-motif {
-  right: -3%;
-  bottom: -4%;
-  width: min(38vw, 460px);
+  right: -2%;
+  bottom: -2%;
+  width: min(38vw, 470px);
 }
 .home-arm-motif {
-  bottom: 2%;
+  bottom: 1%;
   left: -2%;
-  width: min(28vw, 320px);
+  width: min(33vw, 410px);
 }
 .section-signal-motif {
-  top: -4%;
-  right: -2%;
-  width: min(34vw, 420px);
+  top: 2%;
+  right: 1%;
+  width: min(33vw, 410px);
 }
 .section-connector-motif {
-  bottom: -8%;
-  left: -2%;
-  width: min(28vw, 340px);
+  bottom: -1%;
+  left: -1%;
+  width: min(32vw, 390px);
 }
 .section-network-motif {
-  top: -3%;
-  left: -2%;
+  top: 1%;
+  left: 0%;
+  width: min(32vw, 395px);
+}
+.section-lidar-motif {
+  bottom: 2%;
+  right: 0%;
   width: min(32vw, 390px);
+}
+.section-rf-motif {
+  top: 18%;
+  right: 2%;
+  width: min(35vw, 430px);
+}
+
+@media (max-width: 767px) {
+  .robotics-motif {
+    opacity: 0.55;
+  }
 }
 
 /* Motion is progressive enhancement: nothing is hidden before JS runs. */
@@ -513,20 +586,99 @@ h1, h2, h3, h4, h5, h6 {
   to { opacity: 1; translate: 0 0; }
 }
 
+@keyframes node-pulse { from { opacity: 0.58; transform: scale(0.82); } to { opacity: 1; transform: scale(1.18); } }
+@keyframes rotor-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -48; } }
+@keyframes rotor-dash-ccw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 48; } }
+@keyframes prop-spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes prop-spin-ccw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes hex-flight {
+  0% { transform: translateY(7px) rotate(-2.2deg); }
+  50% { transform: translateY(-3px) rotate(1deg); }
+  100% { transform: translateY(-11px) rotate(2.2deg); }
+}
+@keyframes quad-flight {
+  0% { transform: translate(-4px, 6px) rotate(-2.5deg); }
+  50% { transform: translate(3px, -3px) rotate(1.2deg); }
+  100% { transform: translate(-2px, -9px) rotate(2.5deg); }
+}
+@keyframes vtol-flight {
+  0% { transform: translate(-3px, 5px) rotate(-1.8deg); }
+  50% { transform: translate(4px, -2px) rotate(0.9deg); }
+  100% { transform: translate(1px, -8px) rotate(2deg); }
+}
+@keyframes downwash-expand {
+  0% { transform: scale(0.55); opacity: 0.88; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+@keyframes stream-flow { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+@keyframes dog-bounce {
+  from { transform: translateY(2.5px) rotate(-0.8deg); }
+  to { transform: translateY(-4.5px) rotate(0.9deg); }
+}
+@keyframes dog-hip-walk {
+  0% { transform: rotate(14deg); }
+  25% { transform: rotate(-1deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(0deg); }
+  100% { transform: rotate(14deg); }
+}
+@keyframes dog-knee-walk {
+  0% { transform: rotate(4deg); }
+  25% { transform: rotate(25deg); }
+  50% { transform: rotate(-9deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(4deg); }
+}
+@keyframes dog-head-scan {
+  0% { transform: rotate(-12deg) translateY(-1px); }
+  45% { transform: rotate(2deg) translateY(0); }
+  100% { transform: rotate(11deg) translateY(2px); }
+}
+@keyframes dog-tail-wag {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+@keyframes scan-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes lidar-wave { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+@keyframes arm-calibrate { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+@keyframes reticle-lock { from { transform: rotate(-8deg) scale(0.92); opacity: 0.55; } to { transform: rotate(8deg) scale(1.06); opacity: 0.95; } }
+@keyframes wheel-index { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+
 @media (prefers-reduced-motion: no-preference) {
   .sketch-awake {
     animation: sketch-ink 1200ms var(--ease-paper) both;
   }
-  .sketch-awake [stroke-dasharray] {
-    animation: signal-travel 4s linear 1;
-  }
-  .sketch-awake .motif-node {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: solder-pulse 1600ms ease-in-out 2;
-  }
-  .sketch-awake .motif-node:nth-child(2n) { animation-delay: 180ms; }
-  .sketch-awake .motif-node:nth-child(3n) { animation-delay: 360ms; }
+  /* Continuous Delta-inspired CAD motif motion */
+  .robotics-motif .motif-node { animation: node-pulse 2.6s ease-in-out infinite alternate; }
+  .robotics-motif .motif-node:nth-child(3n) { animation-delay: 0.8s; }
+  .robotics-motif .motif-rotor-ring { animation: rotor-dash 4.5s linear infinite; }
+  .robotics-motif .motif-rotor-ring-ccw { animation: rotor-dash-ccw 4.5s linear infinite; }
+  .robotics-motif .motif-prop-fast-cw { transform-origin: 0px 0px; animation: prop-spin-cw 0.48s linear infinite; }
+  .robotics-motif .motif-prop-fast-ccw { transform-origin: 0px 0px; animation: prop-spin-ccw 0.48s linear infinite; }
+  .robotics-motif .motif-prop-spin-cw { transform-origin: 0px 0px; animation: prop-spin-cw 2.2s linear infinite; }
+  .robotics-motif .motif-prop-spin-ccw { transform-origin: 0px 0px; animation: prop-spin-ccw 2.2s linear infinite; }
+  .robotics-motif .motif-quad-airframe { transform-origin: 240px 190px; animation: quad-flight 2.6s ease-in-out infinite alternate; }
+  .robotics-motif .motif-vtol-airframe { transform-origin: 240px 180px; animation: vtol-flight 3.0s ease-in-out infinite alternate; }
+  .robotics-motif .motif-hex-airframe { transform-origin: 250px 160px; animation: hex-flight 2.4s ease-in-out infinite alternate; }
+  .robotics-motif .motif-downwash-ring-1 { transform-origin: 0px 0px; animation: downwash-expand 1.6s ease-out infinite; }
+  .robotics-motif .motif-downwash-ring-2 { transform-origin: 0px 0px; animation: downwash-expand 1.6s 0.8s ease-out infinite; }
+  .robotics-motif .motif-downwash-stream { animation: stream-flow 0.65s linear infinite; }
+  .robotics-motif .motif-bus-flow { animation: stream-flow 1.2s linear infinite; }
+  .robotics-motif .motif-downwash-pulse { animation: lidar-wave 1.1s ease-in-out infinite; }
+  .robotics-motif .motif-dog-chassis { transform-origin: 240px 145px; animation: dog-bounce 0.62s ease-in-out infinite alternate; }
+  .robotics-motif .motif-dog-leg-a { transform-origin: 0px 0px; animation: dog-hip-walk 1.24s linear infinite; }
+  .robotics-motif .motif-dog-knee-a { transform-origin: 0px 0px; animation: dog-knee-walk 1.24s linear infinite; }
+  .robotics-motif .motif-dog-leg-b { transform-origin: 0px 0px; animation: dog-hip-walk 1.24s -0.62s linear infinite; }
+  .robotics-motif .motif-dog-knee-b { transform-origin: 0px 0px; animation: dog-knee-walk 1.24s -0.62s linear infinite; }
+  .robotics-motif .motif-dog-head { transform-origin: 0px 0px; animation: dog-head-scan 2.2s ease-in-out infinite alternate; }
+  .robotics-motif .motif-dog-tail { transform-origin: 0px 0px; animation: dog-tail-wag 0.62s ease-in-out infinite alternate; }
+  .robotics-motif .motif-gait-arc { animation: rotor-dash 1.24s linear infinite; }
+  .robotics-motif .motif-scan { animation: scan-pulse 2.8s ease-in-out infinite alternate; }
+  .robotics-motif .motif-lidar-wave-1 { animation: lidar-wave 2.2s ease-in-out infinite; }
+  .robotics-motif .motif-lidar-wave-2 { animation: lidar-wave 2.2s 0.7s ease-in-out infinite; }
+  .robotics-motif .motif-arm-forearm { transform-origin: 218px 124px; animation: arm-calibrate 4.6s ease-in-out infinite alternate; }
+  .robotics-motif .motif-reticle-pulse { transform-origin: 0px 0px; animation: reticle-lock 3.2s ease-in-out infinite alternate; }
+  .robotics-motif .motif-wheel-spin { transform-origin: 0px 0px; animation: wheel-index 7s ease-in-out infinite alternate; }
   .hero-surface .robotics-motif {
     translate: var(--sketch-x, 0px) var(--sketch-y, 0px);
     transition: translate 350ms ease-out, color 300ms ease;
@@ -913,4 +1065,137 @@ h1, h2, h3, h4, h5, h6 {
 }
 @media (prefers-reduced-motion: reduce) {
   .book-3d-inner { transform: rotateY(-10deg); }
+}
+
+/* =========================================================
+   Epsilite platform + Epsilite Agent showcases
+   ========================================================= */
+
+/* Monthly views chart */
+.views-chart { overflow: visible; }
+.views-chart text { font-family: var(--font-mono); fill: var(--muted); }
+.views-chart .views-grid path {
+  fill: none;
+  stroke: var(--motif-color);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+.views-chart .views-grid text { font-size: 9px; }
+.views-hatch-line { stroke: color-mix(in srgb, var(--accent-secondary) 55%, transparent); stroke-width: 2.2; }
+.views-chart .views-bar {
+  fill: url(#views-hatch);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.views-chart .views-bar-hot {
+  fill: color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.views-chart .views-value { font-size: 9.5px; font-weight: 700; fill: var(--foreground); }
+.views-chart .views-month { font-family: var(--font-heading); font-size: 13px; font-weight: 700; fill: var(--foreground); }
+.views-chart .views-caption { font-family: var(--font-body); font-size: 12px; }
+.views-chart .views-axis {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.views-chart .views-annot {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.views-chart .views-note { font-family: var(--font-heading); font-size: 16px; font-weight: 700; fill: var(--accent); }
+.views-chart .views-note-sub { font-family: var(--font-body); font-size: 12px; fill: var(--muted); }
+
+.grow-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Share donut */
+.share-donut { overflow: visible; }
+.share-donut circle { fill: none; }
+.share-donut .donut-track { stroke: var(--muted-bg); }
+.share-donut .donut-arc {
+  stroke-dasharray: var(--pct) 100;
+  stroke-linecap: round;
+}
+.share-donut .donut-views { stroke: var(--accent); }
+.share-donut .donut-pdfs { stroke: var(--accent-secondary); }
+.share-donut .donut-big { font-family: var(--font-heading); font-size: 30px; font-weight: 700; fill: var(--foreground); }
+.share-donut .donut-small { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); }
+
+/* Hatched horizontal bars */
+.hatch-bar {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--accent-secondary) 55%, transparent) 0 2px,
+    transparent 2px 6px
+  );
+}
+.grow-x { transform-origin: left center; }
+
+/* Pipeline */
+.pipe-arrow { overflow: visible; }
+.pipe-arrow path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pipe-arrow .pipe-flow { stroke-dasharray: 5 4; }
+
+@keyframes bar-grow { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes bar-grow-x { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes donut-draw { from { stroke-dashoffset: var(--pct); } to { stroke-dashoffset: 0; } }
+@keyframes dash-march { to { stroke-dashoffset: -18; } }
+@keyframes step-arrive {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Visible-card charts animate when the card scrolls in */
+  .scroll-reveal[data-reveal="pending"] .draw-on-scroll [pathLength]:not(.donut-arc) {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  .scroll-reveal[data-reveal="pending"] .draw-on-scroll .grow-bar { scale: 1 0; }
+  .scroll-reveal[data-reveal="pending"] .draw-on-scroll .fade-late { opacity: 0; }
+  .scroll-reveal[data-reveal="pending"] .draw-on-scroll .donut-arc { stroke-dashoffset: var(--pct); }
+  .scroll-reveal[data-reveal="pending"] .pipe-step { opacity: 0; }
+
+  .scroll-reveal[data-reveal="visible"] .draw-on-scroll [pathLength]:not(.donut-arc) {
+    stroke-dasharray: 100;
+    animation: stroke-draw 900ms var(--ease-paper) calc(var(--reveal-delay) + 150ms) both;
+  }
+  .scroll-reveal[data-reveal="visible"] .draw-on-scroll .views-annot {
+    animation-delay: calc(var(--reveal-delay) + 1250ms);
+  }
+  .scroll-reveal[data-reveal="visible"] .draw-on-scroll .grow-bar {
+    animation: bar-grow 700ms var(--ease-paper) calc(var(--reveal-delay) + 300ms + var(--i, 0) * 110ms) both;
+  }
+  .scroll-reveal[data-reveal="visible"] .draw-on-scroll .fade-late {
+    animation: fade-in 600ms ease calc(var(--reveal-delay) + 1100ms) both;
+  }
+  .scroll-reveal[data-reveal="visible"] .draw-on-scroll .donut-arc {
+    animation: donut-draw 1300ms var(--ease-paper) calc(var(--reveal-delay) + 500ms) both;
+  }
+  .scroll-reveal[data-reveal="visible"] .draw-on-scroll .donut-pdfs {
+    animation-delay: calc(var(--reveal-delay) + 750ms);
+  }
+  .scroll-reveal[data-reveal="visible"] .pipe-step {
+    animation: step-arrive 500ms var(--ease-paper) calc(var(--reveal-delay) + 200ms + var(--i, 0) * 140ms) both;
+  }
+  .pipe-arrow .pipe-flow { animation: dash-march 1.4s linear infinite; }
+
+  /* Notes bars grow each time the case notes unfold */
+  .notebook-fold[data-expanded="false"] .grow-x { scale: 0 1; }
+  .notebook-fold[data-expanded="true"] .grow-x {
+    animation: bar-grow-x 750ms var(--ease-paper) calc(250ms + var(--i, 0) * 90ms) both;
+  }
 }

@@ -37,10 +37,10 @@ const socials = [
 export default function Hero() {
   return (
     <section className="relative min-h-[90vh] flex items-center robotics-surface overflow-hidden pt-28 pb-16 hero-surface">
-      {/* Background Sketched Robotics Motifs */}
+      {/* Background Technical Blueprint Motifs */}
       <RoboticsMotif kind="microcontroller" className="home-controller-motif" />
-      <RoboticsMotif kind="signal-grid" className="home-trace-motif" />
-      <RoboticsMotif kind="robot-arm" className="home-arm-motif" />
+      <RoboticsMotif kind="quadcopter" className="home-trace-motif" />
+      <RoboticsMotif kind="vtol-drone" className="home-arm-motif" />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 w-full relative z-10">
         <div className="max-w-3xl hero-notes">

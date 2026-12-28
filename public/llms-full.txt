@@ -4,7 +4,7 @@
 
 ## Personal Summary
 
-I'm a second-year preparatory engineering student at NHSAST. I teach Analysis 2 through Epsilite, a volunteer tutoring program I co-manage. I've built web platforms used by hundreds of students, co-authored *Analysis II: A Comprehensive Course in Real Analysis* with Dr. Ahmed Zeglaoui (288 pages, published by OPU in December 2026), authored the solo 219-page Analysis I Companion Book, and competed in robotics.
+I'm a second-year preparatory engineering student at NHSAST. I teach Analysis 2 through Epsilite, a volunteer tutoring program I co-manage. I've built web platforms with thousands of monthly visitors, engineered the Epsilite Agent (the AI pipeline behind two thirds of Epsilite's library), co-authored *Analysis II: A Comprehensive Course in Real Analysis* with Dr. Ahmed Zeglaoui (288 pages, published by OPU in December 2026), authored the solo 219-page Analysis I Companion Book, and competed in robotics.
 
 Currently, I'm an active member of Team Delta, NHSAST's robotics team preparing for the AST Festival across 7 competition entries, from sumo robots to an all-terrain rover.
 
@@ -35,25 +35,45 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 02. Epsilite — Academic Platform & LaTeX
+### 02. Epsilite — Academic Platform & Peer Tutoring
 
-**Problem:** NHSAST runs a 2-year general prep cycle followed by 3 years of specialization. Students struggle with the dense module load and there was no organized peer-to-peer academic support.
+**Problem:** NHSAST runs a 2-year general prep cycle followed by 3 years of specialization. Students struggle with the dense module load and there was no organized peer-to-peer academic support or single place for revision material.
 
 **What I built:**
 - Co-founded a volunteer tutoring program where students create exercise sets, re-explain hard parts, produce summaries, cheat sheets, and exams at defined difficulty levels
 - Taught Analysis 2 (calculus) alongside two other teachers, managed the first-year side
-- Created exercise sets, exams, midterms, summaries, and cheat sheets in LaTeX
-- Built markdown-to-LaTeX templates so other teachers could style their materials without learning LaTeX
-- Built the Epsilite web platform: teachers are admins who publish resources, students browse everything, with per-document view tracking
+- Built the Epsilite web platform: 335 downloadable files across 31 modules and 4 semesters, with paired correction PDFs, in-page quick view, and downloads
+- Admin side for 18 teacher-admins: publishing, activity log, student resource reports, low-traffic "needs attention" list
+- Analytics built from scratch: per-document view logging split by action (open in tab 72.2%, correction 11.2%, download 9.8%, quick view 6.8%), live presence tracker, semester average calculator
+- Markdown-to-LaTeX templates so other teachers could style their materials without learning LaTeX
+- Largest content contributor: 215 of 327 live PDFs (65.7%), produced with the Epsilite Agent
 
-**Role:** Co-founded and managed. Taught calculus. Built the entire platform and LaTeX template system.
-**Impact:** Main resource during exam periods. 1,300+ visits during catch-up exams. 35+ students per study session. Planning expansion to other higher schools in Sidi Abdellah.
-**Tech:** Next.js, Tailwind CSS, LaTeX, Vercel, Analytics
+**Role:** Co-founded and managed. Taught calculus. Built the entire platform, analytics, and LaTeX template system.
+**Impact (Jul 1 – Dec 28, 2026):** 18,273 all-time document views; 6.1× jump in November with full Semester 3 coverage (7,721 views in Nov, 7,602 in Dec through the 28th). Last 30 days: 14,895 pageviews from 2,903 unique visitors (56% desktop, 43% mobile). Record day Dec 1, 2026: 1,255 views from 191 students, 47 online at once. 573 unique active students tracked since Nov 28. Exams get the most views per document (102.7 on average). 10 of the 15 most-viewed resources are mine. Study sessions reach 35+ attendees.
+**Tech:** Next.js, Supabase, Tailwind CSS, LaTeX, Vercel Analytics
 **Links:** https://epsilite.vercel.app
 
 ---
 
-### 03. Analysis II: A Comprehensive Course in Real Analysis — Published Textbook (OPU, 2026)
+### 03. Epsilite Agent & Epsilite ICM Agent — AI Content Pipeline
+
+**Problem:** A volunteer team cannot cover a full semester by hand: Semester 3 alone has 9 modules, each needing summaries, exercise sets, corrections, cheat sheets, and mock exams, without any drop in quality.
+
+**What I built:**
+- Epsilite Agent: a closed-loop pipeline that pulls course material from Google Classroom, drafts summaries, exercise sets, exams, corrections, and cheat sheets in LaTeX, compiles them, and publishes them to Epsilite
+- Epsilite ICM Agent: a second engine with a staged, folder-based architecture (each stage under 8k tokens, on-disk check gates between stages)
+- Benchmarked both engines over 63 verified runs (41 production, 22 benchmark and refinement) and routed each document type to the best engine, or chained them
+- Human in the loop: every publish, edit, or deletion is sent to me as an exact diff on Telegram and only goes live after approval
+- Safeguards for other contributors: teacher-authored sets are restyled only, other admins' live resources are never touched
+
+**Role:** Solo. Architecture, prompts, templates, QA gates, and publishing pipeline; I review every document before release.
+**Impact:** 215 of 327 live PDFs on Epsilite (65.7%), driving 12,472 of 18,273 document views (68.3%). 332 unique PDFs, 2,673 pages, and 259,507 lines of LaTeX produced (deduplicated). Full coverage of all 9 Semester 3 modules: 270 PDFs, 2,114 pages, 211,946 lines of LaTeX, including a 54-PDF mock final exam suite staged for release. Output by type (S1 + S3): exams 106 PDFs / 577 pages, TD corrections 47 / 546, summaries 41 / 519, set corrections 29 / 384, sets 33 / 114, cheat sheets 27 / 38.
+**Tech:** AI Agents, Context Engineering, LaTeX, Python, Supabase, Telegram Bot API
+**Links:** https://epsilite.vercel.app
+
+---
+
+### 04. Analysis II: A Comprehensive Course in Real Analysis — Published Textbook (OPU, 2026)
 
 **Publication:** Office des Publications Universitaires (OPU), Algeria · First edition, December 2026 · English · 288 pages · Authors: Mohamed Bennamane and Dr. Ahmed Zeglaoui (NHSAST) · University Digital Library: https://udl.opu.dz/book-details/fztx57wjwu
 
@@ -72,7 +92,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 04. Analysis I Companion Book — Sole Author
+### 05. Analysis I Companion Book — Sole Author
 
 **Problem:** First semester Analysis is one of the steepest hurdles for new engineering students. Available materials treat analysis as detached formalism without showing how it governs autonomous systems.
 
@@ -89,7 +109,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 05. POLYMAZE Robot — Robotics Competition
+### 06. POLYMAZE Robot — Robotics Competition
 
 **Problem:** POLYMAZE is a maze-solver competition. I needed to design, build, and program a robot that autonomously navigates a maze.
 
@@ -106,7 +126,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 06. Team Delta — AST Festival (Competitive Robotics)
+### 07. Team Delta — AST Festival (Competitive Robotics)
 
 **What I'm building:**
 - Part of Team Delta at NHSAST, building robots for 7 competition entries: Dog Robot, Sumo Robot, Rocket League, All-Terrain (6-wheel rocker-bogie), Maze Solver, Line Follower, and Innovation Project
@@ -118,7 +138,7 @@ Most of what I build comes from running into a problem and deciding to fix it: m
 
 ---
 
-### 07. Expand Trips Tracker — Telemetry & Live Tracking
+### 08. Expand Trips Tracker — Telemetry & Live Tracking
 
 **Problem:** During school trips, parents repeatedly call the teacher to ask where the bus is.
 

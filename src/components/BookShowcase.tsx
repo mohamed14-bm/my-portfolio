@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import CountUp from "@/components/CountUp";
 
 export const UDL_URL = "https://udl.opu.dz/book-details/fztx57wjwu";
 
@@ -159,46 +159,6 @@ function NewspaperIcon({ className = "" }: { className?: string }) {
       <path d="M17 15 C 18.5 15.2, 20 14.8, 21 15 C 21.2 16.5, 20.8 18, 21 19.4 C 19.6 19.2, 18.2 19.6, 17 19.4 Z" />
     </svg>
   );
-}
-
-/* ---------- Count-up number (SSR shows final value) ---------- */
-
-function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || !window.IntersectionObserver) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let frame = 0;
-    let started = false;
-    node.textContent = "0";
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || started) return;
-      started = true;
-      observer.disconnect();
-      const start = performance.now();
-      const duration = 1100;
-      const tick = (now: number) => {
-        const t = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        node.textContent = String(Math.round(value * eased));
-        if (t < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      node.textContent = String(value);
-    };
-  }, [value]);
-
-  return <span ref={ref}>{value}</span>;
 }
 
 /* ---------- Public components ---------- */

@@ -4,12 +4,13 @@
 
 ## About
 
-Second-year preparatory engineering student at NHSAST. Active member of Team Delta, NHSAST's competitive robotics team preparing for the AST Festival with 7 competition entries. Co-manages Epsilite, a volunteer tutoring program. AI Manager at IEEE NHSAST. Event Manager at ASTCS. Co-author of *Analysis II: A Comprehensive Course in Real Analysis* (288 pages, with Dr. Ahmed Zeglaoui), published by Algeria's University Publications Office (OPU) in December 2026. Sole author of the 219-page Analysis I Companion Book.
+Second-year preparatory engineering student at NHSAST. Active member of Team Delta, NHSAST's competitive robotics team preparing for the AST Festival with 7 competition entries. Co-manages Epsilite, a volunteer tutoring program, and built its platform and the Epsilite Agent AI content pipeline. AI Manager at IEEE NHSAST. Event Manager at ASTCS. Co-author of *Analysis II: A Comprehensive Course in Real Analysis* (288 pages, with Dr. Ahmed Zeglaoui), published by Algeria's University Publications Office (OPU) in December 2026. Sole author of the 219-page Analysis I Companion Book.
 
 ## Projects
 
 - **NHSAST-Info**: Informational web platform about NHSAST with Arabic RTL support. 1,500+ visitors during specialty-choosing period. Solo project.
-- **Epsilite**: Volunteer tutoring program and web platform for NHSAST students. 1,300+ visits during exam periods. Co-founded and co-managed.
+- **Epsilite**: Volunteer tutoring program and web platform for NHSAST students. 18,273 document views since July 2026; 14,895 pageviews from 2,903 unique visitors in the last 30 days; record day of 1,255 views from 191 students. Co-founded and co-managed.
+- **Epsilite Agent & ICM Agent**: AI content pipeline (Classroom sync, LaTeX drafting, staged QA gates, Telegram human approval, publishing). Produced 215 of Epsilite's 327 live PDFs (65.7%), driving 68.3% of all views; 332 unique PDFs, 2,673 pages, 259,507 lines of LaTeX; all 9 Semester 3 modules covered.
 - **Analysis II: A Comprehensive Course in Real Analysis**: 288-page English-language real analysis textbook co-authored with Dr. Ahmed Zeglaoui, published by OPU (Office des Publications Universitaires, Algeria) in December 2026. 5 chapters, 4 appendices, 95 graded exercises, 4 solved exams. Listed on the University Digital Library: https://udl.opu.dz/book-details/fztx57wjwu. Covered by El Khabar, El Janoub El Kabir, and Echorouk Online.
 - **Analysis I Companion Book**: 219-page real analysis textbook, sole author. Blends rigorous theory with autonomous systems engineering applications.
 - **POLYMAZE Robot**: ESP32-based autonomous maze-solving robot. Designed chassis in SolidWorks, 3D-printed, programmed in C++.

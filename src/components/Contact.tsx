@@ -43,8 +43,8 @@ export default function Contact() {
   return (
     <section id="contact" className="relative py-24 robotics-surface border-t-2 border-dashed border-border/70">
       <WavyDivider />
-      {/* Background Sketched Motif */}
-      <RoboticsMotif kind="connector" className="section-connector-motif" />
+      {/* Background Technical Blueprint Motif */}
+      <RoboticsMotif kind="rf-telemetry" className="section-rf-motif" />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 relative z-10">
         <ScrollReveal variant="header">

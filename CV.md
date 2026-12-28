@@ -84,7 +84,15 @@ Autonomous systems and robotics engineering student at the National Higher Schoo
 - Co-founded a peer-to-peer volunteer tutoring program supporting preparatory engineering students at NHSAST
 - Taught Analysis 2 (calculus) alongside faculty members and managed the first-year tutoring program
 - Designed Markdown-to-LaTeX templates enabling multiple student instructors to typeset publication-quality resources without prior LaTeX expertise
-- Built the [Epsilite Web Platform](https://epsilite.vercel.app), reaching over 1,300 visits during the catch up exams period, with study sessions hosting 35+ attendees
+- Built the [Epsilite Web Platform](https://epsilite.vercel.app) (Next.js, Supabase): 335 files across 31 modules, admin tools for 18 teacher-admins, and custom analytics (action-split view logging, live presence tracking). 18,273 document views since July 2026; 14,895 pageviews from 2,903 unique visitors in the last 30 days; record day of 1,255 views from 191 students; study sessions hosting 35+ attendees
+
+### Creator — Epsilite Agent & Epsilite ICM Agent (AI Content Pipeline)
+
+*October 2026 – Present*
+
+- Engineered a closed-loop AI pipeline that syncs course material, drafts LaTeX summaries, exercise sets, exams, corrections, and cheat sheets, runs staged QA gates, and publishes after human approval via Telegram
+- Built a second staged, folder-based engine (under 8k tokens per stage, on-disk check gates) and benchmarked both over 63 verified runs to route each document type to the best engine
+- Produced 215 of Epsilite's 327 live PDFs (65.7%), driving 68.3% of all document views; 332 unique PDFs, 2,673 pages, and 259,507 lines of LaTeX; full coverage of all 9 Semester 3 modules
 
 ---
 
