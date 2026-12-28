@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Award, Box, ChevronLeft, ChevronRight, CircuitBoard, Grid2x2, Maximize2, X } from "lucide-react";
+import { Award, Bot, ChevronLeft, ChevronRight, CircuitBoard, Grid2x2, Maximize2, X } from "lucide-react";
 import { Callout, NoteHeading, StatGrid, panel, wobbly } from "@/components/ShowcaseKit";
 
 /* =========================================================
@@ -384,12 +384,12 @@ export function AstFestivalNotes() {
 
 const robokoViews = [
   {
-    id: "cad" as const,
-    label: "3D CAD Assembly",
-    icon: Box,
-    image: "/images/roboko-cad.webp",
-    alt: "SolidWorks 3D assembly of the RoboKO 2026 Option 1 hollow-cup 2WD autonomous sumo robot",
-    caption: "SolidWorks assembly · 248 × 197 × 71 mm · 0 interferences · 23° bi-slope scoop & hollow-cup wheels",
+    id: "robot" as const,
+    label: "Built Robot",
+    icon: Bot,
+    image: "/images/roboko-robot.webp",
+    alt: "Physical RoboKO 2026 autonomous sumo robot with forest-green 3D-printed 23-degree wedge, three front VL53L1X ToF sensors, wide white silicone slick wheels, and custom blue ESP32-S3 PCB",
+    caption: "Physical RoboKO 2026 build · 23° 3D-printed wedge, 3× VL53L1X ToFs, wide Shore 20A wheels & custom ESP32-S3 PCB",
   },
   {
     id: "pcb" as const,
@@ -414,7 +414,7 @@ function RobokoZoomModal({
   onClose,
 }: {
   view: (typeof robokoViews)[number] | null;
-  onSwitch: (id: "cad" | "pcb") => void;
+  onSwitch: (id: "robot" | "pcb") => void;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -490,7 +490,7 @@ function RobokoZoomModal({
 }
 
 export function RobokoShowcase() {
-  const [activeId, setActiveId] = useState<"cad" | "pcb">("cad");
+  const [activeId, setActiveId] = useState<"robot" | "pcb">("robot");
   const [zoomOpen, setZoomOpen] = useState(false);
   const current = robokoViews.find((v) => v.id === activeId) ?? robokoViews[0];
 
