@@ -27,6 +27,7 @@ import SmallBuilds from "@/components/SmallBuilds";
 
 interface Project {
   id: string;
+  hidden?: boolean;
   category: string;
   title: string;
   hook: string;
@@ -122,6 +123,7 @@ const projects: Project[] = [
   },
   {
     id: "delta-uav",
+    hidden: true,
     category: "UAV Team · Flight Department",
     title: "DELTA UAV (Team Delta)",
     hook: "I lead the Flight Department of DELTA, NHSAST's UAV team preparing for the IMechE UAS Challenge 2028, and I'm the test pilot of our first quadcopter.",
@@ -500,11 +502,13 @@ export default function Projects() {
 
         {/* Project cards stack */}
         <div className="space-y-6">
-          {projects.map((project, i) => (
-            <ScrollReveal key={project.id} variant={i % 2 === 0 ? "left" : "right"} delay={(i % 3) * 60}>
-              <ProjectCard project={project} index={i} />
-            </ScrollReveal>
-          ))}
+          {projects
+            .filter((project) => !project.hidden)
+            .map((project, i) => (
+              <ScrollReveal key={project.id} variant={i % 2 === 0 ? "left" : "right"} delay={(i % 3) * 60}>
+                <ProjectCard project={project} index={i} />
+              </ScrollReveal>
+            ))}
         </div>
 
         <SmallBuilds />

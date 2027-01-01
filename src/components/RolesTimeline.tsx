@@ -16,7 +16,7 @@ const roles: Role[] = [
     dates: "Nov 2026 – Present",
     active: true,
     text: "One of the five founding department managers, preparing for the IMechE UAS Challenge 2028. I own flight control, stabilisation and telemetry software, and I'm the V0 test pilot.",
-    href: "#delta-uav",
+    // href: "#delta-uav", // Hidden for now with the DELTA UAV project box
   },
   {
     org: "Epsilite",
